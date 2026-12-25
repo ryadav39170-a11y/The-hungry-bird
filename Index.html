@@ -1,0 +1,1049 @@
+the hungry bird
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hungry Bird — Royal Dining & Online Order</title>
+    <meta name="theme-color" content="#d4af37">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-soft: #f1d88a;
+            --gold-deep: #9e7a1c;
+            --primary: #b85d19;
+            --primary-hover: #8f430b;
+            --whatsapp: #25d366;
+            --font-scale: 1;
+
+            /* Royal Ivory Light Mode (Default) */
+            --bg-main: #f6f2ea;
+            --bg-elevated: #fffdf9;
+            --bg-subtle: #ede6d8;
+            --text-main: #1b1815;
+            --text-muted: #5d554b;
+            --border-royal: rgba(158, 122, 28, 0.28);
+            --shadow-royal: 0 14px 36px rgba(27, 24, 21, 0.08);
+            --nav-bg: rgba(20, 17, 14, 0.88);
+        }
+
+        /* Obsidian & Gold Dark Mode */
+        body.dark-mode {
+            --bg-main: #0c0b0a;
+            --bg-elevated: #161412;
+            --bg-subtle: #201d19;
+            --text-main: #f7f2e7;
+            --text-muted: #b5aa96;
+            --border-royal: rgba(212, 175, 55, 0.34);
+            --shadow-royal: 0 18px 42px rgba(0, 0, 0, 0.55);
+            --nav-bg: rgba(12, 11, 10, 0.92);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 24%, rgba(184, 93, 25, 0.09), transparent 40%);
+            color: var(--text-main);
+            font-size: calc(16px * var(--font-scale));
+            line-height: 1.65;
+            padding-bottom: 112px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.4px; }
+
+        /* Glass Top Bar */
+        .topbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
+            background: var(--nav-bg); backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .brand-mark { display: flex; align-items: center; gap: 10px; color: var(--gold-soft); text-decoration: none; }
+        .crest {
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold);
+            display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
+            font-weight: 700; font-size: 1rem; color: var(--gold); background: rgba(212, 175, 55, 0.12);
+        }
+        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.8px; }
+        .topbar-actions { display: flex; align-items: center; gap: 8px; }
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.08); color: #fff7e6; border: 1px solid rgba(212, 175, 55, 0.42);
+            padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
+        }
+        .pill-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; }
+
+        /* Hero Section */
+        .hero {
+            position: relative; min-height: 76vh; display: grid; place-items: center; text-align: center;
+            padding: 120px 20px 80px; color: #fff9ed;
+            background:
+                linear-gradient(180deg, rgba(10, 9, 8, 0.72) 0%, rgba(10, 9, 8, 0.56) 55%, rgba(10, 9, 8, 0.94) 100%),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
+        }
+        .hero-inner {
+            max-width: 780px; border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(14, 12, 10, 0.65); backdrop-filter: blur(10px);
+            padding: 46px 28px; border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+        .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3.2px; color: var(--gold-soft); margin-bottom: 12px; }
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 4.6rem); line-height: 1.02; font-weight: 700;
+            background: linear-gradient(135deg, #fff6dc 0%, var(--gold-soft) 50%, var(--gold) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px;
+        }
+        .hero-subtitle { font-size: 1.04rem; color: #e8dec8; max-width: 560px; margin: 0 auto 20px; }
+        .duration-banner {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold); color: var(--gold-soft);
+            padding: 8px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px;
+        }
+        .hero-meta {
+            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+            font-size: 0.88rem; color: #f3ead6; padding: 10px 18px; border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0, 0, 0, 0.35); margin-bottom: 24px;
+        }
+        .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
+            color: #16120d; font-weight: 700; padding: 12px 26px; border-radius: 999px;
+            text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35); }
+        .btn-outline-gold {
+            border: 1px solid var(--gold-soft); color: #fff6dc; padding: 12px 24px; border-radius: 999px;
+            text-decoration: none; font-weight: 600; background: rgba(255, 255, 255, 0.06); cursor: pointer;
+        }
+
+        /* Main Layout */
+        .container { max-width: 1080px; margin: 0 auto; padding: 44px 20px 0; }
+        .section-head { text-align: center; margin-bottom: 26px; }
+        .section-head .ornament { color: var(--gold); font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+        .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--text-main); }
+
+        /* Promise Strip */
+        .promise-strip {
+            background: var(--bg-elevated); border: 1px solid var(--gold); border-radius: 16px;
+            padding: 14px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap;
+            align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow-royal);
+        }
+        .promise-strip strong { color: var(--gold-deep); }
+        body.dark-mode .promise-strip strong { color: var(--gold-soft); }
+
+        /* Interactive Payment Preview Section */
+        .pay-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .pay-tab-btn {
+            background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
+            padding: 11px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.2s;
+        }
+        .pay-tab-btn.active {
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
+            color: #14110e; border-color: transparent; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+        }
+        .pay-panel {
+            display: none; background: var(--bg-subtle); border: 1px solid var(--border-royal);
+            border-radius: 18px; padding: 22px; text-align: center;
+        }
+        .pay-panel.active { display: block; }
+        .qr-frame {
+            display: inline-block; padding: 14px; background: #fff; border-radius: 16px;
+            border: 2px solid var(--gold); margin: 14px 0;
+        }
+        .upi-id-pill {
+            display: inline-flex; align-items: center; gap: 8px; background: var(--bg-elevated);
+            border: 1px dashed var(--gold); padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; margin: 6px 0 14px;
+        }
+
+        /* Filter & Search Bar */
+        .controls-strip {
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+            background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px;
+            padding: 14px 18px; margin-bottom: 26px; box-shadow: var(--shadow-royal);
+        }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tab-btn {
+            background: transparent; color: var(--text-muted); border: 1px solid var(--border-royal);
+            padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; border-color: transparent; }
+        .search-input {
+            flex: 1; min-width: 210px; max-width: 300px; background: var(--bg-subtle); color: var(--text-main);
+            border: 1px solid var(--border-royal); padding: 9px 15px; border-radius: 999px; font-size: 0.92rem; outline: none;
+        }
+
+        /* Menu Grid */
+        .category-label {
+            font-size: 1.75rem; color: var(--gold-deep); margin: 34px 0 16px; padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-royal); display: flex; align-items: center; justify-content: space-between;
+        }
+        body.dark-mode .category-label { color: var(--gold-soft); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .dish-card {
+            background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px; padding: 22px;
+            box-shadow: var(--shadow-royal); display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease; position: relative; overflow: hidden;
+        }
+        .dish-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.65;
+        }
+        .dish-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+        .dish-name { font-family: 'Cormorant Garamond', serif; font-size: 1.48rem; font-weight: 700; line-height: 1.15; display: flex; align-items: center; gap: 8px; }
+        .diet-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; display: grid; place-items: center; }
+        .diet-dot.veg { border: 1.5px solid #22a05b; }
+        .diet-dot.veg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22a05b; }
+        .diet-dot.nonveg { border: 1.5px solid #d94336; }
+        .diet-dot.nonveg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #d94336; }
+        .dish-price { font-weight: 700; font-size: 1.05rem; color: var(--gold-deep); white-space: nowrap; }
+        body.dark-mode .dish-price { color: var(--gold-soft); }
+        .dish-eta {
+            display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--gold-deep);
+            background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 2px 10px; border-radius: 999px; margin-bottom: 10px;
+        }
+        body.dark-mode .dish-eta { color: var(--gold-soft); }
+        .dish-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+        .dish-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border-royal); }
+        .qty-box { display: inline-flex; align-items: center; gap: 10px; background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 999px; padding: 4px 8px; }
+        .qty-btn {
+            width: 28px; height: 28px; border-radius: 50%; border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e;
+            font-weight: 800; font-size: 1rem; cursor: pointer; display: grid; place-items: center;
+        }
+        .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+
+        /* Royal Panels */
+        .royal-panel {
+            background: var(--bg-elevated); border: 1px solid var(--border-royal);
+            border-radius: 22px; padding: 34px 26px; margin-top: 44px; box-shadow: var(--shadow-royal);
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; }
+        .field label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+        .field input, .field select, .field textarea {
+            background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
+            border-radius: 12px; padding: 10px 13px; font-size: 0.94rem; font-family: inherit; outline: none;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+        .qr-box { text-align: center; }
+        #qrcode { display: inline-block; padding: 14px; background: #ffffff; border-radius: 16px; border: 1px solid var(--border-royal); margin: 18px 0; }
+        .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .btn-wa { background: var(--whatsapp); color: #0b2414; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; }
+        .btn-call { background: var(--primary); color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+
+        /* Floating Cart Dock */
+        .cart-dock {
+            position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 150%);
+            width: min(940px, calc(100% - 28px)); background: rgba(16, 14, 12, 0.95); backdrop-filter: blur(14px);
+            color: #fff7e6; border: 1px solid var(--gold); border-radius: 20px; padding: 14px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5); z-index: 1300;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .cart-dock.visible { transform: translate(-50%, 0); }
+        .cart-meta strong { color: var(--gold-soft); font-size: 1.15rem; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
+            display: none; place-items: center; padding: 16px; z-index: 2000;
+        }
+        .modal-backdrop.open { display: grid; }
+        .modal-card {
+            width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+            background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--gold);
+            border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+        .modal-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border-royal); }
+        .icon-close { background: transparent; border: none; color: var(--text-main); font-size: 1.6rem; cursor: pointer; }
+        .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border-royal); }
+        .bill-box { background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 14px; padding: 14px; margin-bottom: 16px; font-size: 0.92rem; }
+        .bill-line { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .bill-total {
+            display: flex; justify-content: space-between; font-weight: 700; font-size: 1.08rem;
+            color: var(--gold-deep); padding-top: 8px; margin-top: 8px; border-top: 1px dashed var(--border-royal);
+        }
+        body.dark-mode .bill-total { color: var(--gold-soft); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+        .gps-row { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+        .small-btn { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .eta-pill-box {
+            background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); color: var(--gold-deep);
+            border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 600; text-align: center;
+        }
+        body.dark-mode .eta-pill-box { color: var(--gold-soft); }
+
+        .checkout-pay-box {
+            background: var(--bg-subtle); border: 1px solid var(--gold); border-radius: 14px;
+            padding: 16px; margin-bottom: 14px; text-align: center;
+        }
+
+        footer {
+            margin-top: 64px; background: #0b0a09; color: #d6cbb7; text-align: center;
+            padding: 32px 20px; border-top: 1px solid rgba(212, 175, 55, 0.35); font-size: 0.9rem;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="topbar">
+        <a href="#" class="brand-mark">
+            <span class="crest">HB</span>
+            <span class="brand-title serif">The Hungry Bird</span>
+        </a>
+        <div class="topbar-actions">
+            <button class="pill-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Obsidian</button>
+            <button class="pill-btn" onclick="openModal('settingsModal')">⚙️ Settings</button>
+        </div>
+    </nav>
+
+    <!-- Royal Hero -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="eyebrow">Namkum Heritage Kitchen • Ranchi</div>
+            <h1>The Hungry Bird</h1>
+            <p class="hero-subtitle">Crafted Indian classics, Gen-Z street food favorites, momos, rolls, and royal hospitality — prepared fresh and delivered to your doorstep.</p>
+            <div class="duration-banner">⏱ Every Order Ready in 30 Minutes</div>
+            <div class="hero-meta">
+                <span>📍 Namkum, Ranchi - 835103</span>
+                <span>⏰ 11:00 AM – 11:00 PM</span>
+                <span>📞 +91 92790 43757</span>
+            </div>
+            <div class="hero-cta-group">
+                <button class="btn-gold" onclick="handleHeroOrderClick()">Order Online Now</button>
+                <a href="#bookingSection" class="btn-outline-gold">Reserve a Table</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="menuSection">
+        <!-- Interactive Payment Options Section -->
+        <section class="royal-panel" style="margin-top: 0; margin-bottom: 34px;" id="paymentSection">
+            <div class="section-head" style="margin-bottom: 16px;">
+                <span class="ornament">✦ Seamless Royal Payments ✦</span>
+                <h2>Payment Options</h2>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">Choose your preferred payment method below to preview UPI QR, Card form, or COD.</p>
+            </div>
+            <div class="pay-tabs">
+                <button class="pay-tab-btn active" onclick="switchPreviewPay('upi', this)">📱 UPI / QR (FamApp)</button>
+                <button class="pay-tab-btn" onclick="switchPreviewPay('card', this)">💳 Debit / Credit Card</button>
+                <button class="pay-tab-btn" onclick="switchPreviewPay('cod', this)">💵 Cash on Delivery</button>
+            </div>
+
+            <!-- UPI / QR Panel -->
+            <div class="pay-panel active" id="payPanel-upi">
+                <h3 class="serif" style="font-size: 1.5rem;">Scan & Pay with Any UPI App</h3>
+                <p style="color: var(--text-muted); font-size: 0.88rem;">GPay • PhonePe • Paytm • FamApp • BHIM</p>
+                <div class="qr-frame">
+                    <div id="previewUpiQr"></div>
+                </div>
+                <div>
+                    <div class="upi-id-pill">
+                        <span>UPI ID: <strong>9279043757@fam</strong></span>
+                        <button type="button" class="small-btn" onclick="copyUpiId()">Copy</button>
+                    </div>
+                </div>
+                <div class="action-row">
+                    <a href="upi://pay?pa=9279043757@fam&pn=The%20Hungry%20Bird&cu=INR" class="btn-gold">Pay Now via UPI App</a>
+                </div>
+            </div>
+
+            <!-- Card Panel -->
+            <div class="pay-panel" id="payPanel-card">
+                <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 12px;">Debit / Credit Card Details</h3>
+                <div style="max-width: 420px; margin: 0 auto;">
+                    <div class="field">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="Name on card">
+                    </div>
+                    <div class="field">
+                        <label>Card Number</label>
+                        <input type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                    <div class="two-col">
+                        <div class="field">
+                            <label>Expiry (MM/YY)</label>
+                            <input type="text" maxlength="5" placeholder="12/28">
+                        </div>
+                        <div class="field">
+                            <label>CVV</label>
+                            <input type="password" maxlength="4" placeholder="•••">
+                        </div>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Select items from the menu below to complete checkout with card.</p>
+                </div>
+            </div>
+
+            <!-- COD Panel -->
+            <div class="pay-panel" id="payPanel-cod">
+                <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Cash on Delivery (COD)</h3>
+                <p style="color: var(--text-muted); font-size: 0.94rem; max-width: 460px; margin: 0 auto;">
+                    Pay comfortably in cash or via UPI QR scanner when your hot, freshly prepared order arrives at your doorstep in <strong>30 minutes</strong>.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-head">
+            <span class="ornament">✦ Curated Selection ✦</span>
+            <h2>Signature Menu & Street Food</h2>
+        </div>
+
+        <!-- 30-Minute Promise Strip -->
+        <div class="promise-strip">
+            <span>⏱ <strong>Preparation & Delivery Duration:</strong> 30 Minutes (हर ऑर्डर 30 मिनट में तैयार)</span>
+            <span>💳 <strong>Payment Modes:</strong> UPI QR / Card / COD</span>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="controls-strip">
+            <div class="tabs" id="categoryTabs">
+                <button class="tab-btn active" data-cat="all" onclick="setCategory('all', this)">All Dishes</button>
+                <button class="tab-btn" data-cat="Starters & Snacks" onclick="setCategory('Starters & Snacks', this)">Starters & Snacks</button>
+                <button class="tab-btn" data-cat="Momos & Street Food" onclick="setCategory('Momos & Street Food', this)">Momos & Street Food</button>
+                <button class="tab-btn" data-cat="Rolls & Noodles" onclick="setCategory('Rolls & Noodles', this)">Rolls & Noodles</button>
+                <button class="tab-btn" data-cat="Main Course" onclick="setCategory('Main Course', this)">Main Course</button>
+                <button class="tab-btn" data-cat="Sweets & Drinks" onclick="setCategory('Sweets & Drinks', this)">Sweets & Drinks</button>
+            </div>
+            <input type="search" class="search-input" id="menuSearch" placeholder="Search Momos, Roll, Samosa, Biryani..." oninput="renderMenu()">
+        </div>
+
+        <div id="menuContainer"></div>
+
+        <!-- Table Reservation -->
+        <section class="royal-panel" id="bookingSection">
+            <div class="section-head" style="margin-bottom: 10px;">
+                <span class="ornament">✦ Hospitality ✦</span>
+                <h2>Book a Royal Table</h2>
+                <p style="color: var(--text-muted); font-size: 0.94rem;">Instant confirmation request directly on WhatsApp</p>
+            </div>
+            <form class="form-grid" id="bookingForm">
+                <div class="field">
+                    <label for="bookName">Guest Name</label>
+                    <input type="text" id="bookName" placeholder="Your full name" required>
+                </div>
+                <div class="field">
+                    <label for="bookPhone">Mobile Number</label>
+                    <input type="tel" id="bookPhone" placeholder="10-digit number" required>
+                </div>
+                <div class="field">
+                    <label for="bookDate">Date</label>
+                    <input type="date" id="bookDate" required>
+                </div>
+                <div class="field">
+                    <label for="bookTime">Time</label>
+                    <input type="time" id="bookTime" required>
+                </div>
+                <div class="field">
+                    <label for="bookGuests">Guests</label>
+                    <select id="bookGuests">
+                        <option value="2 Guests">2 Guests</option>
+                        <option value="4 Guests">4 Guests</option>
+                        <option value="6 Guests">6 Guests</option>
+                        <option value="8+ Royal Table">8+ Royal Table</option>
+                    </select>
+                </div>
+                <div class="field" style="justify-content: flex-end;">
+                    <button type="submit" class="btn-gold" style="width: 100%;">Confirm on WhatsApp</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- QR & Direct Contact -->
+        <section class="royal-panel qr-box">
+            <span class="ornament">✦ Instant Access ✦</span>
+            <h2>Scan & Share Menu</h2>
+            <p style="color: var(--text-muted);">Namkum, Ranchi, Jharkhand - 835103</p>
+            <div id="qrcode"></div>
+            <div class="action-row">
+                <a href="https://wa.me/919279043757?text=Hello%20The%20Hungry%20Bird%2C%20Namkum%2C%20Ranchi%20(835103)." target="_blank" class="btn-wa">WhatsApp Concierge</a>
+                <a href="tel:+919279043757" class="btn-call">Call Restaurant</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="serif" style="font-size: 1.25rem; color: var(--gold-soft); margin-bottom: 4px;">The Hungry Bird</p>
+        <p>Namkum, Ranchi - 835103 • 30 Min Preparation & Delivery</p>
+        <p style="opacity: 0.7; margin-top: 6px;">&copy; 2026 The Hungry Bird. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Floating Cart Dock -->
+    <div class="cart-dock" id="cartDock">
+        <div class="cart-meta">
+            <div id="cartSummaryLabel">0 dishes • ⏱ 30 mins</div>
+            <div>Grand Total: <strong id="cartGrandTotal">₹0</strong></div>
+        </div>
+        <button class="btn-wa" onclick="openCheckout()">Proceed to Order ➔</button>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h3 class="serif" style="font-size: 1.6rem;">⚙️ Restaurant Settings</h3>
+                <button class="icon-close" onclick="closeModal('settingsModal')">&times;</button>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Obsidian Dark Mode</strong>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">Royal Ivory & Gold Dark</div>
+                </div>
+                <input type="checkbox" id="setDark" onchange="toggleTheme(this.checked)" style="width:20px;height:20px;">
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Pure Veg Only</strong>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">Hide non-vegetarian dishes</div>
+                </div>
+                <input type="checkbox" id="setVegOnly" onchange="renderMenu()" style="width:20px;height:20px;">
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Display Currency</strong>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">Live converted preview</div>
+                </div>
+                <select id="setCurrency" onchange="saveSettingsAndRender()" style="padding:6px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-royal);">
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <div>
+                    <strong>Typography Scale</strong>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">Adjust reading comfort</div>
+                </div>
+                <select id="setFont" onchange="saveSettingsAndRender()" style="padding:6px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-royal);">
+                    <option value="0.94">Compact</option>
+                    <option value="1" selected>Royal</option>
+                    <option value="1.12">Large</option>
+                </select>
+            </div>
+            <div class="setting-row" style="border:none;flex-direction:column;align-items:flex-start;">
+                <strong>📍 Outlet Address</strong>
+                <span style="font-size:0.88rem;color:var(--text-muted);">The Hungry Bird, Namkum, Ranchi - 835103</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complete Online Order Checkout Modal -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h3 class="serif" style="font-size: 1.6rem;">🛒 Online Order Checkout</h3>
+                <button class="icon-close" onclick="closeModal('checkoutModal')">&times;</button>
+            </div>
+
+            <div class="eta-pill-box">
+                ⏱ Estimated Duration: <strong>30 Minutes</strong> (बनने व डिलीवरी का समय)
+            </div>
+
+            <div class="bill-box" id="billBreakdown"></div>
+
+            <form id="orderForm">
+                <div class="two-col">
+                    <div class="field">
+                        <label for="ordName">Customer Name *</label>
+                        <input type="text" id="ordName" placeholder="पूरा नाम" required>
+                    </div>
+                    <div class="field">
+                        <label for="ordPhone">Mobile / WhatsApp *</label>
+                        <input type="tel" id="ordPhone" placeholder="10-digit number" required>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="field">
+                        <label for="ordMode">Order Mode *</label>
+                        <select id="ordMode" onchange="openCheckout()">
+                            <option value="Home Delivery">Home Delivery (₹40)</option>
+                            <option value="Takeaway / Pickup">Takeaway / Pickup (Free)</option>
+                            <option value="Dine-In Table">Dine-In (रेस्टोरेंट में)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="ordPayment">Payment Method *</label>
+                        <select id="ordPayment" onchange="updateCheckoutPaymentUI()" required>
+                            <option value="UPI / QR Payment (FamApp)">UPI / QR Payment (FamApp)</option>
+                            <option value="Debit / Credit Card">Debit / Credit Card</option>
+                            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Checkout Payment Details Box -->
+                <div class="checkout-pay-box" id="checkoutPayUpi">
+                    <strong style="display:block;margin-bottom:6px;">Scan QR to Pay <span id="upiAmountText">₹0</span></strong>
+                    <div class="qr-frame" style="margin: 8px 0;">
+                        <div id="checkoutUpiQr"></div>
+                    </div>
+                    <div style="font-size:0.84rem;margin-bottom:10px;">
+                        UPI ID: <strong>9279043757@fam</strong>
+                        <button type="button" class="small-btn" onclick="copyUpiId()" style="margin-left:6px;">Copy</button>
+                    </div>
+                    <a id="checkoutUpiBtn" href="upi://pay?pa=9279043757@fam" class="btn-gold" style="display:inline-block;padding:9px 20px;font-size:0.88rem;margin-bottom:12px;">
+                        Pay Now via UPI App
+                    </a>
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="ordUtr">UTR / Transaction ID (पेमेंट के बाद डालें)</label>
+                        <input type="text" id="ordUtr" placeholder="e.g., 435912345678">
+                    </div>
+                </div>
+
+                <div class="checkout-pay-box" id="checkoutPayCard" style="display:none;">
+                    <strong style="display:block;margin-bottom:10px;">Enter Card Details</strong>
+                    <div class="field">
+                        <label>Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="Name on card">
+                    </div>
+                    <div class="field">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNum" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                    <div class="two-col">
+                        <div class="field" style="margin-bottom:0;">
+                            <label>Expiry (MM/YY)</label>
+                            <input type="text" id="cardExp" maxlength="5" placeholder="12/28">
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                            <label>CVV</label>
+                            <input type="password" id="cardCvv" maxlength="4" placeholder="•••">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="field">
+                        <label for="ordSchedule">Delivery Timing *</label>
+                        <select id="ordSchedule" onchange="togglePreferredTime()">
+                            <option value="ASAP (Within 30 mins)">ASAP (30 मिनट के अंदर)</option>
+                            <option value="Scheduled Time">Specific Time (समय चुनें)</option>
+                        </select>
+                    </div>
+                    <div class="field" id="preferredTimeWrap" style="display:none;">
+                        <label for="ordTime">कितने बजे चाहिए? (Time)</label>
+                        <input type="time" id="ordTime">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="gps-row">
+                        <label for="ordAddress" style="margin:0;flex:1;">Customer Delivery Address & Location *</label>
+                        <button type="button" class="small-btn" onclick="detectGPS()">📡 Use GPS</button>
+                    </div>
+                    <textarea id="ordAddress" rows="2" placeholder="मकान नं, गली, एरिया का पूरा पता लिखें..." required></textarea>
+                    <small id="gpsStatus" style="color:var(--text-muted);font-size:0.78rem;"></small>
+                </div>
+
+                <div class="two-col">
+                    <div class="field">
+                        <label for="ordLandmark">Landmark (पहचान)</label>
+                        <input type="text" id="ordLandmark" placeholder="पास का मशहूर जगह">
+                    </div>
+                    <div class="field">
+                        <label for="ordPincode">Pincode</label>
+                        <input type="text" id="ordPincode" value="835103" placeholder="835103">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="ordNotes">Special Instructions (कुछ खास लिखना हो तो)</label>
+                    <input type="text" id="ordNotes" placeholder="e.g., Less spicy, extra chutney, no onion">
+                </div>
+
+                <button type="submit" class="btn-wa" style="width:100%;padding:13px;font-size:1rem;margin-top:6px;">
+                    Confirm & Send Order on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const RESTAURANT_WHATSAPP = "919279043757";
+        const UPI_ID = "9279043757@fam";
+        const ORDER_DURATION = "30 Minutes";
+        const USD_RATE = 85;
+
+        // Exactly 30 Food Items (Street Food, Gen-Z Favorites, Royal Classics & Sweets)
+        const MENU_ITEMS = [
+            // Starters & Snacks (6)
+            { id: "samosa", name: "Crispy Punjabi Samosa (2 pcs)", price: 40, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Golden flaky pastry stuffed with spiced potatoes, peas & mint chutney." },
+            { id: "kachori", name: "Khasta Kachori with Sabzi", price: 50, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Crispy dal-stuffed kachori served with tangy aloo gravy." },
+            { id: "bread-chop", name: "Kolkata Bread Chop (2 pcs)", price: 45, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Spiced potato-filled bread pakora fried golden and crunchy." },
+            { id: "veg-cutlet", name: "Royal Veg Cutlet (2 pcs)", price: 70, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Beetroot, carrot & potato patties coated in crisp breadcrumbs." },
+            { id: "paneer-chilli", name: "Paneer Chilli", price: 210, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Wok-seared cottage cheese glazed with roasted garlic & chili." },
+            { id: "paneer-tikka", name: "Paneer Tikka", price: 220, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Clay-oven charred cottage cheese in saffron-yogurt marinade." },
+
+            // Momos & Street Food (6)
+            { id: "steam-momo", name: "Veg Steamed Momos (6 pcs)", price: 80, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Soft hand-pleated dumplings served with fiery red chili chutney." },
+            { id: "fried-momo", name: "Deep Fried Momos (6 pcs)", price: 100, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Ultra-crispy golden fried momos with creamy mayo & spicy dip." },
+            { id: "kurkure-momo", name: "Kurkure Momos (6 pcs)", price: 130, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Gen-Z favorite crunchy cornflake-coated momos with schezwan sauce." },
+            { id: "veg-manchurian", name: "Veg Manchurian (Dry/Gravy)", price: 160, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Crisp garden dumplings tossed in umami soy-ginger glaze." },
+            { id: "chilli-potato", name: "Honey Chilli Potato", price: 140, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Crispy potato fingers tossed in sweet honey, sesame & chili glaze." },
+            { id: "chicken-tikka", name: "Chicken Tikka", price: 260, cat: "Momos & Street Food", type: "nonveg", eta: ORDER_DURATION, desc: "Succulent tandoori morsels finished with smoked butter." },
+
+            // Rolls & Noodles (6)
+            { id: "veg-roll", name: "Crispy Veg Roll", price: 70, cat: "Rolls & Noodles", type: "veg", eta: ORDER_DURATION, desc: "Flaky paratha wrap loaded with spiced veggies, onions & tangy sauce." },
+            { id: "egg-roll", name: "Double Egg Roll", price: 90, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Classic street-style flaky paratha layered with two spiced eggs." },
+            { id: "chicken-roll", name: "Smoky Chicken Roll", price: 130, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Juicy tandoori chicken chunks wrapped with mint mayo & pickled onion." },
+            { id: "veg-chowmein", name: "Street-Style Veg Chowmein", price: 110, cat: "Rolls & Noodles", type: "veg", eta: ORDER_DURATION, desc: "Wok-tossed smoky noodles with crunchy cabbage, capsicum & soy." },
+            { id: "egg-chowmein", name: "Egg Chowmein", price: 130, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "High-flame tossed noodles loaded with scrambled eggs & black pepper." },
+            { id: "chicken-chowmein", name: "Chicken Hakka Chowmein", price: 160, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Savory street noodles tossed with tender shredded chicken & chili oil." },
+
+            // Main Course (6)
+            { id: "paneer-butter-masala", name: "Paneer Butter Masala", price: 250, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Velvety heirloom tomato reduction with soft paneer cubes." },
+            { id: "dal-makhani", name: "Dal Makhani", price: 200, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "24-hour slow-simmered black lentils, churned cream & ghee." },
+            { id: "butter-chicken", name: "Butter Chicken", price: 320, cat: "Main Course", type: "nonveg", eta: ORDER_DURATION, desc: "Royal shredded tandoori chicken in spiced makhani gravy." },
+            { id: "veg-biryani", name: "Royal Veg Biryani", price: 210, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Long-grain basmati dum-cooked with mint, kewra & saffron." },
+            { id: "butter-naan", name: "Butter Naan", price: 45, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Leavened tandoor bread brushed with cultured butter." },
+            { id: "masala-dosa", name: "Masala Dosa", price: 120, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Crisp fermented crepe with spiced potato & coconut chutney." },
+
+            // Sweets & Drinks (6)
+            { id: "gulab-jamun", name: "Gulab Jamun (2 pcs)", price: 70, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Warm khoya spheres steeped in cardamom rose syrup." },
+            { id: "rasmalai", name: "Saffron Rasmalai (2 pcs)", price: 95, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Soft chenna discs soaked in chilled kesar-pista sweet milk." },
+            { id: "jalebi", name: "Hot Crispy Jalebi (100g)", price: 60, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Spiral golden jalebis dipped in warm saffron sugar syrup." },
+            { id: "cold-coffee", name: "Classic Cold Coffee", price: 110, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Chilled espresso blend crowned with dark cocoa." },
+            { id: "lime-soda", name: "Fresh Lime Soda", price: 60, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Sparkling citrus refresher — sweet, salted, or nimbu-pani." },
+            { id: "masala-chai", name: "Kulhad Masala Chai", price: 35, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Aromatic ginger-cardamom tea served in a traditional clay kulhad." }
+        ];
+
+        const state = { category: "all", cart: {}, currency: "INR", dark: false };
+
+        function formatMoney(inrAmount) {
+            return state.currency === "USD" ? "$" + (inrAmount / USD_RATE).toFixed(2) : "₹" + inrAmount;
+        }
+
+        function handleHeroOrderClick() {
+            const { count } = getTotals();
+            if (count > 0) {
+                openCheckout();
+            } else {
+                document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function switchPreviewPay(mode, btn) {
+            document.querySelectorAll(".pay-tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".pay-panel").forEach(p => p.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            document.getElementById(`payPanel-${mode}`).classList.add("active");
+        }
+
+        function copyUpiId() {
+            navigator.clipboard.writeText(UPI_ID).then(() => {
+                alert("UPI ID copied: " + UPI_ID);
+            });
+        }
+
+        function setCategory(cat, btn) {
+            state.category = cat;
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const query = (document.getElementById("menuSearch").value || "").trim().toLowerCase();
+            const vegOnly = document.getElementById("setVegOnly").checked;
+            const container = document.getElementById("menuContainer");
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCat = state.category === "all" || item.cat === state.category;
+                const matchVeg = !vegOnly || item.type === "veg";
+                const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                return matchCat && matchVeg && matchQuery;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="royal-panel" style="text-align:center;">No dishes match your filter.</div>`;
+                return;
+            }
+
+            const grouped = {};
+            filtered.forEach(item => {
+                if (!grouped[item.cat]) grouped[item.cat] = [];
+                grouped[item.cat].push(item);
+            });
+
+            container.innerHTML = Object.entries(grouped).map(([cat, items]) => `
+                <h3 class="category-label">
+                    <span>${cat}</span>
+                    <span style="font-size:0.85rem;font-family:'Plus Jakarta Sans',sans-serif;opacity:0.7;">${items.length} dishes</span>
+                </h3>
+                <div class="menu-grid">
+                    ${items.map(item => {
+                        const qty = state.cart[item.id]?.qty || 0;
+                        return `
+                            <article class="dish-card">
+                                <div>
+                                    <div class="dish-top">
+                                        <div class="dish-name">
+                                            <span class="diet-dot ${item.type}"></span>
+                                            <span>${item.name}</span>
+                                        </div>
+                                        <span class="dish-price">${formatMoney(item.price)}</span>
+                                    </div>
+                                    <span class="dish-eta">⏱ ${item.eta}</span>
+                                    <p class="dish-desc">${item.desc}</p>
+                                </div>
+                                <div class="dish-footer">
+                                    <span style="font-size:0.82rem;color:var(--text-muted);">
+                                        ${qty > 0 ? `Subtotal: <b>${formatMoney(qty * item.price)}</b>` : "Tap + to add"}
+                                    </span>
+                                    <div class="qty-box">
+                                        <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                                        <span class="qty-val">${qty}</span>
+                                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join("")}
+                </div>
+            `).join("");
+        }
+
+        function changeQty(id, delta) {
+            const dish = MENU_ITEMS.find(d => d.id === id);
+            if (!dish) return;
+            const next = Math.max(0, (state.cart[id]?.qty || 0) + delta);
+            if (next === 0) delete state.cart[id];
+            else state.cart[id] = { dish, qty: next };
+            renderMenu();
+            renderCartDock();
+        }
+
+        function getTotals() {
+            let count = 0, subtotal = 0;
+            Object.values(state.cart).forEach(({ dish, qty }) => {
+                count += qty;
+                subtotal += dish.price * qty;
+            });
+            const mode = document.getElementById("ordMode")?.value || "Home Delivery";
+            const delivery = (count > 0 && mode === "Home Delivery") ? 40 : 0;
+            const gst = Math.round(subtotal * 0.05);
+            return { count, subtotal, delivery, gst, grand: subtotal + delivery + gst };
+        }
+
+        function renderCartDock() {
+            const { count, grand } = getTotals();
+            document.getElementById("cartSummaryLabel").textContent = `${count} ${count === 1 ? "dish" : "dishes"} • ⏱ 30 mins`;
+            document.getElementById("cartGrandTotal").textContent = formatMoney(grand);
+            document.getElementById("cartDock").classList.toggle("visible", count > 0);
+        }
+
+        function togglePreferredTime() {
+            const isScheduled = document.getElementById("ordSchedule").value === "Scheduled Time";
+            document.getElementById("preferredTimeWrap").style.display = isScheduled ? "flex" : "none";
+            document.getElementById("ordTime").required = isScheduled;
+        }
+
+        function updateCheckoutPaymentUI() {
+            const method = document.getElementById("ordPayment").value;
+            const upiBox = document.getElementById("checkoutPayUpi");
+            const cardBox = document.getElementById("checkoutPayCard");
+            upiBox.style.display = method.includes("UPI") ? "block" : "none";
+            cardBox.style.display = method.includes("Card") ? "block" : "none";
+        }
+
+        function openCheckout() {
+            const { count, subtotal, delivery, gst, grand } = getTotals();
+            if (!count) return;
+            const lines = Object.values(state.cart).map(({ dish, qty }) =>
+                `<div class="bill-line"><span>${dish.name} × ${qty}</span><span>${formatMoney(dish.price * qty)}</span></div>`
+            ).join("");
+            document.getElementById("billBreakdown").innerHTML = `
+                ${lines}
+                <div class="bill-line" style="margin-top:8px;color:var(--text-muted);"><span>Subtotal</span><span>${formatMoney(subtotal)}</span></div>
+                <div class="bill-line" style="color:var(--text-muted);"><span>GST (5%)</span><span>${formatMoney(gst)}</span></div>
+                <div class="bill-line" style="color:var(--text-muted);"><span>Delivery</span><span>${formatMoney(delivery)}</span></div>
+                <div class="bill-total"><span>Grand Total</span><span>${formatMoney(grand)}</span></div>
+            `;
+
+            // Update Dynamic UPI QR with Exact Grand Total
+            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=The%20Hungry%20Bird&am=${grand}&cu=INR`;
+            document.getElementById("upiAmountText").textContent = formatMoney(grand);
+            document.getElementById("checkoutUpiBtn").href = upiUrl;
+            const qrWrap = document.getElementById("checkoutUpiQr");
+            qrWrap.innerHTML = "";
+            new QRCode(qrWrap, { text: upiUrl, width: 150, height: 150, colorDark: "#161412", colorLight: "#ffffff" });
+
+            updateCheckoutPaymentUI();
+            openModal("checkoutModal");
+        }
+
+        function detectGPS() {
+            const status = document.getElementById("gpsStatus");
+            if (!navigator.geolocation) {
+                status.textContent = "GPS not supported on this device.";
+                return;
+            }
+            status.textContent = "Fetching live location...";
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    const { latitude, longitude } = pos.coords;
+                    const mapsLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
+                    const addr = document.getElementById("ordAddress");
+                    addr.value = (addr.value ? addr.value + " | " : "") + `GPS: ${mapsLink}`;
+                    status.textContent = "Live GPS pin attached.";
+                },
+                () => { status.textContent = "Location permission denied — please type address manually."; }
+            );
+        }
+
+        document.getElementById("orderForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const { subtotal, delivery, gst, grand } = getTotals();
+            const name = document.getElementById("ordName").value.trim();
+            const phone = document.getElementById("ordPhone").value.trim();
+            const mode = document.getElementById("ordMode").value;
+            const payment = document.getElementById("ordPayment").value;
+            const utr = document.getElementById("ordUtr").value.trim();
+            const schedule = document.getElementById("ordSchedule").value;
+            const prefTime = document.getElementById("ordTime").value;
+            const address = document.getElementById("ordAddress").value.trim();
+            const landmark = document.getElementById("ordLandmark").value.trim();
+            const pincode = document.getElementById("ordPincode").value.trim();
+            const notes = document.getElementById("ordNotes").value.trim();
+
+            const timingText = schedule === "Scheduled Time" && prefTime
+                ? `Scheduled for ${prefTime} (Est. Prep: ${ORDER_DURATION})`
+                : `ASAP — Within ${ORDER_DURATION}`;
+
+            let msg = `*The Hungry Bird* (Namkum, Ranchi - 835103)%0A*NEW ONLINE ORDER*%0A--------------------------------%0A`;
+            Object.values(state.cart).forEach(({ dish, qty }) => {
+                msg += `• ${encodeURIComponent(dish.name)} x ${qty} = ₹${dish.price * qty}%0A`;
+            });
+            msg += `--------------------------------%0ASubtotal: ₹${subtotal}%0AGST (5%): ₹${gst}%0ADelivery: ₹${delivery}%0A*Grand Total: ₹${grand}*%0A%0A`;
+            msg += `*Order Mode:* ${encodeURIComponent(mode)}%0A`;
+            msg += `*Payment Method:* ${encodeURIComponent(payment)}%0A`;
+            if (utr) msg += `*UTR / Txn ID:* ${encodeURIComponent(utr)}%0A`;
+            msg += `*Timing / Duration:* ${encodeURIComponent(timingText)}%0A%0A`;
+            msg += `*CUSTOMER DETAILS*%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A`;
+            if (landmark) msg += `Landmark: ${encodeURIComponent(landmark)}%0A`;
+            if (pincode) msg += `Pincode: ${encodeURIComponent(pincode)}%0A`;
+            if (notes) msg += `Instructions: ${encodeURIComponent(notes)}%0A`;
+
+            window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`, "_blank");
+            closeModal("checkoutModal");
+        });
+
+        document.getElementById("bookingForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const msg = `*Table Reservation — The Hungry Bird*%0AName: ${encodeURIComponent(bookName.value)}%0APhone: ${encodeURIComponent(bookPhone.value)}%0ADate: ${bookDate.value}%0ATime: ${bookTime.value}%0AGuests: ${encodeURIComponent(bookGuests.value)}`;
+            window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`, "_blank");
+        });
+
+        function toggleTheme(forceDark) {
+            state.dark = typeof forceDark === "boolean" ? forceDark : !document.body.classList.contains("dark-mode");
+            document.body.classList.toggle("dark-mode", state.dark);
+            document.getElementById("setDark").checked = state.dark;
+            document.getElementById("themeToggleBtn").textContent = state.dark ? "☀️ Ivory" : "🌙 Obsidian";
+            localStorage.setItem("hb_dark", state.dark ? "1" : "0");
+        }
+
+        function saveSettingsAndRender() {
+            state.currency = document.getElementById("setCurrency").value;
+            const scale = document.getElementById("setFont").value;
+            document.documentElement.style.setProperty("--font-scale", scale);
+            localStorage.setItem("hb_currency", state.currency);
+            localStorage.setItem("hb_font", scale);
+            renderMenu();
+            renderCartDock();
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add("open"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+        // Register Service Worker for PWA
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("sw.js").catch(() => {});
+            });
+        }
+
+        (function init() {
+            if (localStorage.getItem("hb_dark") === "1") toggleTheme(true);
+            const savedCurr = localStorage.getItem("hb_currency");
+            if (savedCurr) {
+                state.currency = savedCurr;
+                document.getElementById("setCurrency").value = savedCurr;
+            }
+            const savedFont = localStorage.getItem("hb_font");
+            if (savedFont) {
+                document.documentElement.style.setProperty("--font-scale", savedFont);
+                document.getElementById("setFont").value = savedFont;
+            }
+            renderMenu();
+            new QRCode(document.getElementById("qrcode"), {
+                text: window.location.href, width: 156, height: 156, colorDark: "#161412", colorLight: "#ffffff"
+            });
+            new QRCode(document.getElementById("previewUpiQr"), {
+                text: `upi://pay?pa=${UPI_ID}&pn=The%20Hungry%20Bird&cu=INR`,
+                width: 160, height: 160, colorDark: "#161412", colorLight: "#ffffff"
+            });
+        })();
+    </script>
+</body>
+</html>
+{
+  "name": "The Hungry Bird — Royal Dining",
+  "short_name": "Hungry Bird",
+  "description": "Order royal dishes, momos, rolls, and street food online from The Hungry Bird, Namkum, Ranchi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0b0a",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+const CACHE_NAME = "hungry-bird-v1";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
