@@ -1,1001 +1,1466 @@
-the hungry bird
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Hungry Bird — Royal Dining & Online Order</title>
-    <meta name="theme-color" content="#d4af37">
-    <link rel="manifest" href="manifest.json">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #d4af37;
-            --gold-soft: #f1d88a;
-            --gold-deep: #9e7a1c;
-            --primary: #b85d19;
-            --primary-hover: #8f430b;
-            --whatsapp: #25d366;
-            --font-scale: 1;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hungry Bird — Royal Dining &amp; Online Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-soft: #f1d88a;
+      --gold-deep: #9e7a1c;
+      --whatsapp: #25d366;
+      --heading-font: 'Cormorant Garamond', Georgia, serif;
+      --body-font: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-            /* Royal Ivory Light Mode (Default) */
-            --bg-main: #f6f2ea;
-            --bg-elevated: #fffdf9;
-            --bg-subtle: #ede6d8;
-            --text-main: #1b1815;
-            --text-muted: #5d554b;
-            --border-royal: rgba(158, 122, 28, 0.28);
-            --shadow-royal: 0 14px 36px rgba(27, 24, 21, 0.08);
-            --nav-bg: rgba(20, 17, 14, 0.88);
-        }
+      --bg-main: #f6f2ea;
+      --bg-elevated: #fffdf9;
+      --bg-subtle: #ede6d8;
+      --text-main: #1b1815;
+      --text-muted: #5d554b;
+      --border-royal: rgba(158, 122, 28, 0.28);
+      --shadow-royal: 0 14px 36px rgba(27, 24, 21, 0.08);
+      --nav-bg: rgba(18, 15, 12, 0.94);
+    }
 
-        /* Obsidian & Gold Dark Mode */
-        body.dark-mode {
-            --bg-main: #0c0b0a;
-            --bg-elevated: #161412;
-            --bg-subtle: #201d19;
-            --text-main: #f7f2e7;
-            --text-muted: #b5aa96;
-            --border-royal: rgba(212, 175, 55, 0.34);
-            --shadow-royal: 0 18px 42px rgba(0, 0, 0, 0.55);
-            --nav-bg: rgba(12, 11, 10, 0.92);
-        }
+    body.dark-mode {
+      --bg-main: #0c0b0a;
+      --bg-elevated: #161412;
+      --bg-subtle: #201d19;
+      --text-main: #f7f2e7;
+      --text-muted: #b5aa96;
+      --border-royal: rgba(212, 175, 55, 0.34);
+      --shadow-royal: 0 18px 42px rgba(0, 0, 0, 0.55);
+      --nav-bg: rgba(12, 11, 10, 0.96);
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; overflow-x: hidden; }
 
-        body {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            background-color: var(--bg-main);
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
-                radial-gradient(circle at 88% 24%, rgba(184, 93, 25, 0.09), transparent 40%);
-            color: var(--text-main);
-            font-size: calc(16px * var(--font-scale));
-            line-height: 1.65;
-            padding-bottom: 112px;
-            transition: background-color 0.35s ease, color 0.35s ease;
-        }
+    body {
+      font-family: var(--body-font);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 24%, rgba(184, 93, 25, 0.09), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 112px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
 
-        h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.4px; }
+    h1, h2, h3, .serif { font-family: var(--heading-font); letter-spacing: 0.4px; }
 
-        /* Glass Top Bar */
-        .topbar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
-            background: var(--nav-bg); backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 12px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .brand-mark { display: flex; align-items: center; gap: 10px; color: var(--gold-soft); text-decoration: none; }
-        .crest {
-            width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold);
-            display: grid; place-items: center; font-family: 'Cormorant Garamond', serif;
-            font-weight: 700; font-size: 1rem; color: var(--gold); background: rgba(212, 175, 55, 0.12);
-        }
-        .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.8px; }
-        .topbar-actions { display: flex; align-items: center; gap: 8px; }
-        .pill-btn {
-            background: rgba(255, 255, 255, 0.08); color: #fff7e6; border: 1px solid rgba(212, 175, 55, 0.42);
-            padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease;
-        }
-        .pill-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .nav-arrow-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(255, 255, 255, 0.08); color: var(--gold-soft);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+    }
+    .nav-arrow-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; }
+    .brand-mark { display: flex; align-items: center; gap: 8px; color: var(--gold-soft); text-decoration: none; }
+    .crest {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold);
+      display: grid; place-items: center; font-family: var(--heading-font);
+      font-weight: 700; font-size: 0.95rem; color: var(--gold); background: rgba(212, 175, 55, 0.14);
+    }
+    .brand-title { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.6px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.09); color: #fff7e6; border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .pill-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; }
 
-        /* Hero Section */
-        .hero {
-            position: relative; min-height: 76vh; display: grid; place-items: center; text-align: center;
-            padding: 120px 20px 80px; color: #fff9ed;
-            background:
-                linear-gradient(180deg, rgba(10, 9, 8, 0.72) 0%, rgba(10, 9, 8, 0.56) 55%, rgba(10, 9, 8, 0.94) 100%),
-                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
-        }
-        .hero-inner {
-            max-width: 780px; border: 1px solid rgba(212, 175, 55, 0.5);
-            background: rgba(14, 12, 10, 0.65); backdrop-filter: blur(10px);
-            padding: 46px 28px; border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-        }
-        .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3.2px; color: var(--gold-soft); margin-bottom: 12px; }
-        .hero h1 {
-            font-size: clamp(2.8rem, 7vw, 4.6rem); line-height: 1.02; font-weight: 700;
-            background: linear-gradient(135deg, #fff6dc 0%, var(--gold-soft) 50%, var(--gold) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px;
-        }
-        .hero-subtitle { font-size: 1.04rem; color: #e8dec8; max-width: 560px; margin: 0 auto 20px; }
-        .duration-banner {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold); color: var(--gold-soft);
-            padding: 8px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px;
-        }
-        .hero-meta {
-            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
-            font-size: 0.88rem; color: #f3ead6; padding: 10px 18px; border-radius: 999px;
-            border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0, 0, 0, 0.35); margin-bottom: 24px;
-        }
-        .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
-            color: #16120d; font-weight: 700; padding: 12px 26px; border-radius: 999px;
-            text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35); }
-        .btn-outline-gold {
-            border: 1px solid var(--gold-soft); color: #fff6dc; padding: 12px 24px; border-radius: 999px;
-            text-decoration: none; font-weight: 600; background: rgba(255, 255, 255, 0.06); cursor: pointer;
-        }
+    .pages-shell { padding-top: 62px; }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: fadeInPage 0.22s ease; }
+    @keyframes fadeInPage { from { opacity: 0.5; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Main Layout */
-        .container { max-width: 1080px; margin: 0 auto; padding: 44px 20px 0; }
-        .section-head { text-align: center; margin-bottom: 26px; }
-        .section-head .ornament { color: var(--gold); font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 4px; }
-        .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--text-main); }
+    .hero {
+      position: relative; min-height: 68vh; display: grid; place-items: center; text-align: center;
+      padding: 52px 20px 40px; color: #fff9ed;
+      background:
+        linear-gradient(180deg, rgba(10, 9, 8, 0.72) 0%, rgba(10, 9, 8, 0.58) 55%, rgba(10, 9, 8, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 780px; border: 1px solid rgba(212, 175, 55, 0.52);
+      background: rgba(14, 12, 10, 0.78);
+      padding: 40px 26px; border-radius: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold-soft); margin-bottom: 10px; }
+    .hero h1 {
+      font-size: clamp(2.7rem, 7vw, 4.5rem); line-height: 1.02; font-weight: 700;
+      background: linear-gradient(135deg, #fff6dc 0%, var(--gold-soft) 50%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
+    }
+    .hero-subtitle { font-size: 1.06rem; color: #efe5cf; margin: 0 auto 14px; }
+    .founder-bar {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 7px 14px; border-radius: 999px; margin-bottom: 14px; font-size: 0.9rem; color: #fff6dc;
+    }
+    .admin-inline-btn {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: #16120d;
+      border: none; border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .hero-meta {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+      font-size: 0.88rem; color: #f3ead6; padding: 10px 18px; border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3); background: rgba(0, 0, 0, 0.35); margin-bottom: 22px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
+      color: #16120d; font-weight: 700; padding: 12px 26px; border-radius: 999px;
+      border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35); }
+    .btn-wa {
+      background: var(--whatsapp); color: #0b2414; font-weight: 700; padding: 12px 24px;
+      border-radius: 999px; border: none; cursor: pointer; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 8px;
+    }
 
-        /* Promise Strip */
-        .promise-strip {
-            background: var(--bg-elevated); border: 1px solid var(--gold); border-radius: 16px;
-            padding: 14px 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap;
-            align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow-royal);
-        }
-        .promise-strip strong { color: var(--gold-deep); }
-        body.dark-mode .promise-strip strong { color: var(--gold-soft); }
+    .container { max-width: 1080px; margin: 0 auto; padding: 34px 20px 0; }
+    .section-head { text-align: center; margin-bottom: 22px; }
+    .section-head .ornament { color: var(--gold); font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4.2vw, 2.9rem);
+      background: linear-gradient(135deg, var(--gold-deep), #b85d19, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .section-head h2 {
+      background: linear-gradient(135deg, #fff3cc, var(--gold-soft), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
 
-        /* Interactive Payment Preview Section */
-        .pay-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
-        .pay-tab-btn {
-            background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
-            padding: 11px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.2s;
-        }
-        .pay-tab-btn.active {
-            background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep));
-            color: #14110e; border-color: transparent; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
-        }
-        .pay-panel {
-            display: none; background: var(--bg-subtle); border: 1px solid var(--border-royal);
-            border-radius: 18px; padding: 22px; text-align: center;
-        }
-        .pay-panel.active { display: block; }
-        .qr-frame {
-            display: inline-block; padding: 14px; background: #fff; border-radius: 16px;
-            border: 2px solid var(--gold); margin: 14px 0;
-        }
-        .upi-id-pill {
-            display: inline-flex; align-items: center; gap: 8px; background: var(--bg-elevated);
-            border: 1px dashed var(--gold); padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; margin: 6px 0 14px;
-        }
+    .showcase-card {
+      background: linear-gradient(135deg, var(--bg-elevated), var(--bg-subtle));
+      border: 1px solid var(--border-royal); border-radius: 22px; padding: 26px;
+      box-shadow: var(--shadow-royal); text-align: center;
+    }
+    .quote-text {
+      font-family: var(--heading-font); font-style: italic; font-size: 1.65rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-deep), #b85d19, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px;
+    }
+    body.dark-mode .quote-text {
+      background: linear-gradient(135deg, #fff3cc, var(--gold-soft), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .showcase-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border-royal); }
 
-        /* Filter & Search Bar */
-        .controls-strip {
-            display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-            background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px;
-            padding: 14px 18px; margin-bottom: 26px; box-shadow: var(--shadow-royal);
-        }
-        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tab-btn {
-            background: transparent; color: var(--text-muted); border: 1px solid var(--border-royal);
-            padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
-        }
-        .tab-btn.active, .tab-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; border-color: transparent; }
-        .search-input {
-            flex: 1; min-width: 210px; max-width: 300px; background: var(--bg-subtle); color: var(--text-main);
-            border: 1px solid var(--border-royal); padding: 9px 15px; border-radius: 999px; font-size: 0.92rem; outline: none;
-        }
+    .controls-strip {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px;
+      padding: 14px 18px; margin-bottom: 22px; box-shadow: var(--shadow-royal);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: transparent; color: var(--text-muted); border: 1px solid var(--border-royal);
+      padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .tab-btn.active, .tab-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; border-color: transparent; }
+    .search-input {
+      flex: 1; min-width: 210px; max-width: 300px; background: var(--bg-subtle); color: var(--text-main);
+      border: 1px solid var(--border-royal); padding: 9px 15px; border-radius: 999px; font-size: 0.92rem; outline: none;
+    }
+    .category-label {
+      font-size: 1.7rem; color: var(--gold-deep); margin: 28px 0 12px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-royal); display: flex; align-items: center; justify-content: space-between;
+    }
+    body.dark-mode .category-label { color: var(--gold-soft); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .dish-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px; padding: 18px;
+      box-shadow: var(--shadow-royal); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .dish-name { font-family: var(--heading-font); font-size: 1.4rem; font-weight: 700; line-height: 1.15; display: flex; align-items: center; gap: 8px; }
+    .diet-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; display: grid; place-items: center; }
+    .diet-dot.veg { border: 1.5px solid #22a05b; }
+    .diet-dot.veg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22a05b; }
+    .diet-dot.nonveg { border: 1.5px solid #d94336; }
+    .diet-dot.nonveg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #d94336; }
+    .dish-price { font-weight: 700; font-size: 1rem; color: var(--gold-deep); white-space: nowrap; }
+    body.dark-mode .dish-price { color: var(--gold-soft); }
+    .dish-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .badge-oos { display: inline-block; background: #8f2424; color: #fff; font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+    .dish-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px dashed var(--border-royal); }
+    .qty-box { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 999px; padding: 4px 8px; }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e; font-weight: 800; cursor: pointer;
+    }
+    .qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qty-val { min-width: 18px; text-align: center; font-weight: 700; }
 
-        /* Menu Grid */
-        .category-label {
-            font-size: 1.75rem; color: var(--gold-deep); margin: 34px 0 16px; padding-bottom: 6px;
-            border-bottom: 1px solid var(--border-royal); display: flex; align-items: center; justify-content: space-between;
-        }
-        body.dark-mode .category-label { color: var(--gold-soft); }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-        .dish-card {
-            background: var(--bg-elevated); border: 1px solid var(--border-royal); border-radius: 18px; padding: 22px;
-            box-shadow: var(--shadow-royal); display: flex; flex-direction: column; justify-content: space-between;
-            transition: transform 0.25s ease, border-color 0.25s ease; position: relative; overflow: hidden;
-        }
-        .dish-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.65;
-        }
-        .dish-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-        .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-        .dish-name { font-family: 'Cormorant Garamond', serif; font-size: 1.48rem; font-weight: 700; line-height: 1.15; display: flex; align-items: center; gap: 8px; }
-        .diet-dot { width: 13px; height: 13px; border-radius: 3px; flex-shrink: 0; display: grid; place-items: center; }
-        .diet-dot.veg { border: 1.5px solid #22a05b; }
-        .diet-dot.veg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22a05b; }
-        .diet-dot.nonveg { border: 1.5px solid #d94336; }
-        .diet-dot.nonveg::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #d94336; }
-        .dish-price { font-weight: 700; font-size: 1.05rem; color: var(--gold-deep); white-space: nowrap; }
-        body.dark-mode .dish-price { color: var(--gold-soft); }
-        .dish-eta {
-            display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--gold-deep);
-            background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 2px 10px; border-radius: 999px; margin-bottom: 10px;
-        }
-        body.dark-mode .dish-eta { color: var(--gold-soft); }
-        .dish-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
-        .dish-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border-royal); }
-        .qty-box { display: inline-flex; align-items: center; gap: 10px; background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 999px; padding: 4px 8px; }
-        .qty-btn {
-            width: 28px; height: 28px; border-radius: 50%; border: none;
-            background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #14110e;
-            font-weight: 800; font-size: 1rem; cursor: pointer; display: grid; place-items: center;
-        }
-        .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.95rem; }
+    .royal-panel {
+      background: var(--bg-elevated); border: 1px solid var(--border-royal);
+      border-radius: 22px; padding: 28px 22px; box-shadow: var(--shadow-royal);
+    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
+    .mode-btn {
+      background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
+      padding: 10px 18px; border-radius: 14px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-deep)); color: #14110e; border-color: transparent; }
+    .eta-banner {
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); color: var(--gold-deep);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-weight: 700; text-align: center;
+    }
+    body.dark-mode .eta-banner { color: var(--gold-soft); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; text-align: left; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
+      border-radius: 12px; padding: 10px 13px; font-size: 0.94rem; font-family: inherit; outline: none;
+    }
+    .address-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+    .address-row textarea { flex: 1; min-width: 220px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+    .wa-note {
+      background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(37, 211, 102, 0.45);
+      border-radius: 14px; padding: 12px 14px; font-size: 0.88rem; color: var(--text-main); margin-top: 8px;
+    }
 
-        /* Royal Panels */
-        .royal-panel {
-            background: var(--bg-elevated); border: 1px solid var(--border-royal);
-            border-radius: 22px; padding: 34px 26px; margin-top: 44px; box-shadow: var(--shadow-royal);
-        }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
-        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; }
-        .field label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
-        .field input, .field select, .field textarea {
-            background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-royal);
-            border-radius: 12px; padding: 10px 13px; font-size: 0.94rem; font-family: inherit; outline: none;
-        }
-        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
-        .qr-box { text-align: center; }
-        #qrcode { display: inline-block; padding: 14px; background: #ffffff; border-radius: 16px; border: 1px solid var(--border-royal); margin: 18px 0; }
-        .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .btn-wa { background: var(--whatsapp); color: #0b2414; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; }
-        .btn-call { background: var(--primary); color: #fff; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+    .fk-pay-list { display: grid; gap: 12px; margin-bottom: 18px; }
+    .fk-pay-card {
+      display: flex; flex-direction: column; gap: 10px; padding: 15px; border-radius: 16px;
+      background: var(--bg-subtle); border: 1.5px solid var(--border-royal); cursor: pointer;
+    }
+    .fk-pay-head { display: flex; align-items: flex-start; gap: 12px; }
+    .fk-pay-card.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+    .pay-subpanel { display: none; padding-top: 8px; border-top: 1px dashed var(--border-royal); }
+    .fk-pay-card.selected .pay-subpanel { display: block; }
+    .qr-frame { display: inline-block; padding: 12px; background: #fff; border-radius: 14px; border: 2px solid var(--gold); margin: 10px 0; }
 
-        /* Floating Cart Dock */
-        .cart-dock {
-            position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 150%);
-            width: min(940px, calc(100% - 28px)); background: rgba(16, 14, 12, 0.95); backdrop-filter: blur(14px);
-            color: #fff7e6; border: 1px solid var(--gold); border-radius: 20px; padding: 14px 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5); z-index: 1300;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .cart-dock.visible { transform: translate(-50%, 0); }
-        .cart-meta strong { color: var(--gold-soft); font-size: 1.15rem; }
+    .map-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .small-btn {
+      background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--gold);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .small-btn.active-lens { background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: #14110e; }
+    .gmap-frame { width: 100%; height: 390px; border: 1px solid var(--border-royal); border-radius: 16px; background: var(--bg-subtle); }
+    .status-strip {
+      margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border-royal); font-size: 0.88rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
 
-        /* Modals */
-        .modal-backdrop {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px);
-            display: none; place-items: center; padding: 16px; z-index: 2000;
-        }
-        .modal-backdrop.open { display: grid; }
-        .modal-card {
-            width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
-            background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--gold);
-            border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-        }
-        .modal-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border-royal); }
-        .icon-close { background: transparent; border: none; color: var(--text-main); font-size: 1.6rem; cursor: pointer; }
-        .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border-royal); }
-        .bill-box { background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 14px; padding: 14px; margin-bottom: 16px; font-size: 0.92rem; }
-        .bill-line { display: flex; justify-content: space-between; margin-bottom: 6px; }
-        .bill-total {
-            display: flex; justify-content: space-between; font-weight: 700; font-size: 1.08rem;
-            color: var(--gold-deep); padding-top: 8px; margin-top: 8px; border-top: 1px dashed var(--border-royal);
-        }
-        body.dark-mode .bill-total { color: var(--gold-soft); }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
-        .gps-row { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
-        .small-btn { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-        .eta-pill-box {
-            background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); color: var(--gold-deep);
-            border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 600; text-align: center;
-        }
-        body.dark-mode .eta-pill-box { color: var(--gold-soft); }
+    .coins-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 16px;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold); font-weight: 700;
+    }
+    .star-row { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+    .star-btn { font-size: 1.8rem; background: transparent; border: none; color: var(--text-muted); cursor: pointer; }
+    .star-btn.active { color: var(--gold); }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 10px 14px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid var(--border-royal); background: var(--bg-subtle);
+      color: var(--text-main); cursor: pointer; font-weight: 600;
+    }
 
-        .checkout-pay-box {
-            background: var(--bg-subtle); border: 1px solid var(--gold); border-radius: 14px;
-            padding: 16px; margin-bottom: 14px; text-align: center;
-        }
+    .cart-dock {
+      position: fixed; left: 50%; bottom: 16px; transform: translate(-50%, 150%);
+      width: min(940px, calc(100% - 28px)); background: rgba(16, 14, 12, 0.95);
+      color: #fff7e6; border: 1px solid var(--gold); border-radius: 20px; padding: 13px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5); z-index: 1300; transition: transform 0.3s ease;
+    }
+    .cart-dock.visible { transform: translate(-50%, 0); }
 
-        footer {
-            margin-top: 64px; background: #0b0a09; color: #d6cbb7; text-align: center;
-            padding: 32px 20px; border-top: 1px solid rgba(212, 175, 55, 0.35); font-size: 0.9rem;
-        }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.74);
+      display: none; place-items: center; padding: 16px; z-index: 2000;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--gold);
+      border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-royal); }
+    .icon-close { background: transparent; border: none; color: var(--text-main); font-size: 1.6rem; cursor: pointer; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-royal); }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-royal); margin-bottom: 8px;
+    }
+    .add-dish-box {
+      background: var(--bg-subtle); border: 1px solid var(--border-royal); border-radius: 16px;
+      padding: 16px; margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
+      background: #14110e; color: var(--gold-soft); border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      display: none; z-index: 3000; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { display: block; }
+
+    footer {
+      margin-top: 52px; background: #0b0a09; color: #d6cbb7; text-align: center;
+      padding: 28px 20px; border-top: 1px solid rgba(212, 175, 55, 0.35); font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
+  <!-- Location Permission Modal -->
+  <div class="modal-backdrop" id="locationModal">
+    <div class="modal-card" style="max-width: 430px; text-align: center;">
+      <div class="modal-top">
+        <h3 class="serif" style="font-size: 1.5rem;">📍 Location Permission</h3>
+        <button class="icon-close" onclick="closeLocationModal()">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); margin-bottom: 10px;">
+        Current GPS Status: <strong id="modalGpsState">Off / Not Granted</strong>
+      </p>
+      <p style="color: var(--text-muted); margin-bottom: 16px;">
+        Allow location access while using The Hungry Bird for GPS address autofill and live tracking.
+      </p>
+      <div style="display: grid; gap: 10px;">
+        <button class="btn-gold" onclick="requestLocationPermission('while-using')">Allow While Using The App</button>
+        <button class="pill-btn" style="background:#161412;padding:11px;" onclick="requestLocationPermission('once')">Turn On / Only This Time</button>
+        <button class="small-btn" style="padding:10px;" onclick="setLocationChoice('ignored')">No / Ignore (Keep Off)</button>
+      </div>
+    </div>
+  </div>
 
-    <!-- Top Navigation -->
-    <nav class="topbar">
-        <a href="#" class="brand-mark">
-            <span class="crest">HB</span>
-            <span class="brand-title serif">The Hungry Bird</span>
-        </a>
-        <div class="topbar-actions">
-            <button class="pill-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Obsidian</button>
-            <button class="pill-btn" onclick="openModal('settingsModal')">⚙️ Settings</button>
-        </div>
-    </nav>
+  <!-- Camera Capture Modal -->
+  <div class="modal-backdrop" id="cameraModal">
+    <div class="modal-card" style="max-width: 520px; text-align: center;">
+      <div class="modal-top">
+        <h3 class="serif" style="font-size: 1.5rem;">📷 Camera Place Lookup</h3>
+        <button class="icon-close" onclick="stopCameraModal()">&times;</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="small-btn active-lens" id="btnBackCam" onclick="switchCameraFacing('environment')">Back Camera</button>
+        <button type="button" class="small-btn" id="btnFrontCam" onclick="switchCameraFacing('user')">Front Camera</button>
+        <button type="button" class="small-btn" onclick="cycleAvailableCameras()">Next Device Lens</button>
+      </div>
+      <video id="cameraPreview" autoplay playsinline muted style="width:100%;border-radius:14px;background:#050505;min-height:240px;max-height:300px;object-fit:cover;"></video>
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="captureCameraFrame()">Capture &amp; Search</button>
+        <button class="small-btn" onclick="stopCameraModal()">Close</button>
+      </div>
+      <p id="cameraStatus" style="margin-top:10px;font-size:0.86rem;color:var(--text-muted);">Opening camera...</p>
+    </div>
+  </div>
 
-    <!-- Royal Hero -->
-    <header class="hero">
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="nav-left">
+      <button type="button" class="nav-arrow-btn" title="Previous Page" onclick="prevPage()">←</button>
+      <a href="#" class="brand-mark" onclick="goToPage(1); return false;">
+        <span class="crest">HB</span>
+        <span class="brand-title serif">The Hungry Bird</span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <button class="pill-btn" onclick="openAdminGate()">🔐 Admin</button>
+      <button class="pill-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Obsidian</button>
+      <button class="pill-btn" onclick="openModal('settingsModal')">⚙️ Settings</button>
+      <button type="button" class="nav-arrow-btn" title="Next Page" onclick="nextPage()">→</button>
+    </div>
+  </nav>
+
+  <div class="pages-shell" id="swipeShell">
+    <!-- PAGE 1: HERO -->
+    <section class="page-view active" id="page-1">
+      <header class="hero">
         <div class="hero-inner">
-            <div class="eyebrow">Namkum Heritage Kitchen • Ranchi</div>
-            <h1>The Hungry Bird</h1>
-            <p class="hero-subtitle">Crafted Indian classics, Gen-Z street food favorites, momos, rolls, and royal hospitality — prepared fresh and delivered to your doorstep.</p>
-            <div class="duration-banner">⏱ Every Order Ready in 30 Minutes</div>
-            <div class="hero-meta">
-                <span>📍 Namkum, Ranchi - 835103</span>
-                <span>⏰ 11:00 AM – 11:00 PM</span>
-                <span>📞 +91 92790 43757</span>
-            </div>
-            <div class="hero-cta-group">
-                <button class="btn-gold" onclick="handleHeroOrderClick()">Order Online Now</button>
-                <a href="#bookingSection" class="btn-outline-gold">Reserve a Table</a>
-            </div>
+          <div class="eyebrow">Namkum Heritage Kitchen • Ranchi</div>
+          <h1>The Hungry Bird</h1>
+          <p class="hero-subtitle">Prepared Fresh Food</p>
+          <div class="founder-bar">
+            <span>👑 Owner &amp; Founder: <strong>Rohit</strong></span>
+            <button type="button" class="admin-inline-btn" onclick="openAdminGate()">Admin Panel</button>
+          </div>
+          <div class="hero-meta">
+            <span>📍 Namkum, Ranchi - 835103</span>
+            <span>⏰ 9:00 AM – 11:00 PM</span>
+            <span>📞 +91 92790 43757</span>
+          </div>
+          <div>
+            <button type="button" class="btn-gold" onclick="goToPage(2)">Explore Now ➔</button>
+          </div>
         </div>
-    </header>
+      </header>
 
-    <main class="container" id="menuSection">
-        <!-- Interactive Payment Options Section -->
-        <section class="royal-panel" style="margin-top: 0; margin-bottom: 34px;" id="paymentSection">
-            <div class="section-head" style="margin-bottom: 16px;">
-                <span class="ornament">✦ Seamless Royal Payments ✦</span>
-                <h2>Payment Options</h2>
-                <p style="color: var(--text-muted); font-size: 0.92rem;">Choose your preferred payment method below to preview UPI QR, Card form, or COD.</p>
-            </div>
-            <div class="pay-tabs">
-                <button class="pay-tab-btn active" onclick="switchPreviewPay('upi', this)">📱 UPI / QR (FamApp)</button>
-                <button class="pay-tab-btn" onclick="switchPreviewPay('card', this)">💳 Debit / Credit Card</button>
-                <button class="pay-tab-btn" onclick="switchPreviewPay('cod', this)">💵 Cash on Delivery</button>
-            </div>
+      <div class="container">
+        <div class="showcase-card">
+          <p class="quote-text">“Good food is a royal memory — crafted with warmth, served with pride.”</p>
+          <img
+            class="showcase-img"
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80"
+            alt="The Hungry Bird Dining Table"
+          />
+        </div>
+      </div>
+    </section>
 
-            <!-- UPI / QR Panel -->
-            <div class="pay-panel active" id="payPanel-upi">
-                <h3 class="serif" style="font-size: 1.5rem;">Scan & Pay with Any UPI App</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem;">GPay • PhonePe • Paytm • FamApp • BHIM</p>
-                <div class="qr-frame">
-                    <div id="previewUpiQr"></div>
-                </div>
-                <div>
-                    <div class="upi-id-pill">
-                        <span>UPI ID: <strong>9279043757@fam</strong></span>
-                        <button type="button" class="small-btn" onclick="copyUpiId()">Copy</button>
-                    </div>
-                </div>
-                <div class="action-row">
-                    <a href="upi://pay?pa=9279043757@fam&pn=The%20Hungry%20Bird&cu=INR" class="btn-gold">Pay Now via UPI App</a>
-                </div>
-            </div>
-
-            <!-- Card Panel -->
-            <div class="pay-panel" id="payPanel-card">
-                <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 12px;">Debit / Credit Card Details</h3>
-                <div style="max-width: 420px; margin: 0 auto;">
-                    <div class="field">
-                        <label>Cardholder Name</label>
-                        <input type="text" placeholder="Name on card">
-                    </div>
-                    <div class="field">
-                        <label>Card Number</label>
-                        <input type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
-                    </div>
-                    <div class="two-col">
-                        <div class="field">
-                            <label>Expiry (MM/YY)</label>
-                            <input type="text" maxlength="5" placeholder="12/28">
-                        </div>
-                        <div class="field">
-                            <label>CVV</label>
-                            <input type="password" maxlength="4" placeholder="•••">
-                        </div>
-                    </div>
-                    <p style="font-size: 0.8rem; color: var(--text-muted);">Select items from the menu below to complete checkout with card.</p>
-                </div>
-            </div>
-
-            <!-- COD Panel -->
-            <div class="pay-panel" id="payPanel-cod">
-                <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 6px;">Cash on Delivery (COD)</h3>
-                <p style="color: var(--text-muted); font-size: 0.94rem; max-width: 460px; margin: 0 auto;">
-                    Pay comfortably in cash or via UPI QR scanner when your hot, freshly prepared order arrives at your doorstep in <strong>30 minutes</strong>.
-                </p>
-            </div>
-        </section>
-
+    <!-- PAGE 2: MENU -->
+    <section class="page-view" id="page-2">
+      <div class="container">
         <div class="section-head">
-            <span class="ornament">✦ Curated Selection ✦</span>
-            <h2>Signature Menu & Street Food</h2>
+          <span class="ornament">✦ Curated Royal Menu ✦</span>
+          <h2>The Hungry Bird Menu</h2>
         </div>
-
-        <!-- 30-Minute Promise Strip -->
-        <div class="promise-strip">
-            <span>⏱ <strong>Preparation & Delivery Duration:</strong> 30 Minutes (हर ऑर्डर 30 मिनट में तैयार)</span>
-            <span>💳 <strong>Payment Modes:</strong> UPI QR / Card / COD</span>
-        </div>
-
-        <!-- Search & Category Filter -->
         <div class="controls-strip">
-            <div class="tabs" id="categoryTabs">
-                <button class="tab-btn active" data-cat="all" onclick="setCategory('all', this)">All Dishes</button>
-                <button class="tab-btn" data-cat="Starters & Snacks" onclick="setCategory('Starters & Snacks', this)">Starters & Snacks</button>
-                <button class="tab-btn" data-cat="Momos & Street Food" onclick="setCategory('Momos & Street Food', this)">Momos & Street Food</button>
-                <button class="tab-btn" data-cat="Rolls & Noodles" onclick="setCategory('Rolls & Noodles', this)">Rolls & Noodles</button>
-                <button class="tab-btn" data-cat="Main Course" onclick="setCategory('Main Course', this)">Main Course</button>
-                <button class="tab-btn" data-cat="Sweets & Drinks" onclick="setCategory('Sweets & Drinks', this)">Sweets & Drinks</button>
-            </div>
-            <input type="search" class="search-input" id="menuSearch" placeholder="Search Momos, Roll, Samosa, Biryani..." oninput="renderMenu()">
+          <div class="tabs" id="categoryTabs"></div>
+          <input type="search" class="search-input" id="menuSearch" placeholder="Search dishes..." oninput="renderMenu()" />
         </div>
-
         <div id="menuContainer"></div>
+      </div>
+    </section>
 
-        <!-- Table Reservation -->
-        <section class="royal-panel" id="bookingSection">
-            <div class="section-head" style="margin-bottom: 10px;">
-                <span class="ornament">✦ Hospitality ✦</span>
-                <h2>Book a Royal Table</h2>
-                <p style="color: var(--text-muted); font-size: 0.94rem;">Instant confirmation request directly on WhatsApp</p>
+    <!-- PAGE 3: CUSTOMER DETAILS -->
+    <section class="page-view" id="page-3">
+      <div class="container">
+        <div class="section-head">
+          <span class="ornament">✦ Guest Information ✦</span>
+          <h2>Customer Details</h2>
+        </div>
+        <div class="royal-panel">
+          <div class="eta-banner" id="etaBanner">Online Delivery: 60 Min</div>
+          <div class="mode-tabs">
+            <button type="button" class="mode-btn active" id="modeBtn-online" onclick="switchCustomerMode('online')">🚚 Online Order</button>
+            <button type="button" class="mode-btn" id="modeBtn-dinein" onclick="switchCustomerMode('dinein')">🍽️ Dine-In</button>
+            <button type="button" class="mode-btn" id="modeBtn-reservation" onclick="switchCustomerMode('reservation')">📅 Table Reservation</button>
+          </div>
+
+          <div id="mode-online">
+            <div class="form-grid">
+              <div class="field"><label>Full Name</label><input type="text" id="onName" placeholder="Customer name" /></div>
+              <div class="field"><label>Mobile Number</label><input type="tel" id="onPhone" placeholder="10-digit mobile" /></div>
+              <div class="field"><label>Flat / House No.</label><input type="text" id="onFlat" placeholder="Flat / House no." /></div>
+              <div class="field"><label>Street Number</label><input type="text" id="onStreet" placeholder="Street / Road no." /></div>
+              <div class="field"><label>Pin Code</label><input type="text" id="onPin" placeholder="835103" /></div>
             </div>
-            <form class="form-grid" id="bookingForm">
-                <div class="field">
-                    <label for="bookName">Guest Name</label>
-                    <input type="text" id="bookName" placeholder="Your full name" required>
-                </div>
-                <div class="field">
-                    <label for="bookPhone">Mobile Number</label>
-                    <input type="tel" id="bookPhone" placeholder="10-digit number" required>
-                </div>
-                <div class="field">
-                    <label for="bookDate">Date</label>
-                    <input type="date" id="bookDate" required>
-                </div>
-                <div class="field">
-                    <label for="bookTime">Time</label>
-                    <input type="time" id="bookTime" required>
-                </div>
-                <div class="field">
-                    <label for="bookGuests">Guests</label>
-                    <select id="bookGuests">
-                        <option value="2 Guests">2 Guests</option>
-                        <option value="4 Guests">4 Guests</option>
-                        <option value="6 Guests">6 Guests</option>
-                        <option value="8+ Royal Table">8+ Royal Table</option>
-                    </select>
-                </div>
-                <div class="field" style="justify-content: flex-end;">
-                    <button type="submit" class="btn-gold" style="width: 100%;">Confirm on WhatsApp</button>
-                </div>
-            </form>
-        </section>
-
-        <!-- QR & Direct Contact -->
-        <section class="royal-panel qr-box">
-            <span class="ornament">✦ Instant Access ✦</span>
-            <h2>Scan & Share Menu</h2>
-            <p style="color: var(--text-muted);">Namkum, Ranchi, Jharkhand - 835103</p>
-            <div id="qrcode"></div>
+            <div class="field">
+              <label>Full Address</label>
+              <div class="address-row">
+                <textarea id="onAddress" rows="2" placeholder="Landmark, area, Ranchi"></textarea>
+                <button type="button" class="btn-gold" onclick="useGpsForCustomerAddress()">📍 Use GPS Location</button>
+              </div>
+              <small id="customerGpsStatus" style="color:var(--text-muted);"></small>
+            </div>
             <div class="action-row">
-                <a href="https://wa.me/919279043757?text=Hello%20The%20Hungry%20Bird%2C%20Namkum%2C%20Ranchi%20(835103)." target="_blank" class="btn-wa">WhatsApp Concierge</a>
-                <a href="tel:+919279043757" class="btn-call">Call Restaurant</a>
+              <button type="button" class="btn-gold" onclick="goToPage(4)">Continue to Payment ➔</button>
             </div>
-        </section>
-    </main>
+          </div>
 
-    <footer>
-        <p class="serif" style="font-size: 1.25rem; color: var(--gold-soft); margin-bottom: 4px;">The Hungry Bird</p>
-        <p>Namkum, Ranchi - 835103 • 30 Min Preparation & Delivery</p>
-        <p style="opacity: 0.7; margin-top: 6px;">&copy; 2026 The Hungry Bird. All Rights Reserved.</p>
-    </footer>
+          <div id="mode-dinein" style="display:none;">
+            <div class="form-grid">
+              <div class="field"><label>Guest Name</label><input type="text" id="diName" placeholder="Customer name" /></div>
+              <div class="field"><label>Mobile Number</label><input type="tel" id="diPhone" placeholder="10-digit mobile" /></div>
+              <div class="field"><label>Table Number</label><input type="text" id="diTable" placeholder="e.g., T-05" /></div>
+              <div class="field"><label>Number of Guests</label><input type="number" id="diGuests" min="1" value="2" /></div>
+            </div>
+            <div class="field">
+              <label>Dine-In Kitchen / Food Instructions</label>
+              <textarea id="diNotes" rows="2" placeholder="Less spicy, dishes to prepare now, seating note..."></textarea>
+            </div>
+            <div class="wa-note">
+              📲 <strong>Dine-In Option:</strong> Send your items &amp; instructions to <strong>WhatsApp</strong> so the kitchen prepares your food first — pay after meal or proceed to Payment now.
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-wa" onclick="sendDineInWhatsApp()">💬 Send Dine-In to WhatsApp — Pay After Meal</button>
+              <button type="button" class="btn-gold" onclick="goToPage(4)">Pay Now on Website ➔</button>
+            </div>
+          </div>
 
-    <!-- Floating Cart Dock -->
-    <div class="cart-dock" id="cartDock">
-        <div class="cart-meta">
-            <div id="cartSummaryLabel">0 dishes • ⏱ 30 mins</div>
-            <div>Grand Total: <strong id="cartGrandTotal">₹0</strong></div>
+          <div id="mode-reservation" style="display:none;">
+            <div class="form-grid">
+              <div class="field"><label>Customer Name</label><input type="text" id="resName" placeholder="Customer name" /></div>
+              <div class="field"><label>Mobile Number</label><input type="tel" id="resPhone" placeholder="10-digit mobile" /></div>
+              <div class="field"><label>Date</label><input type="date" id="resDate" /></div>
+              <div class="field"><label>Time</label><input type="time" id="resTime" /></div>
+              <div class="field"><label>Guests Needed</label><input type="number" id="resGuests" min="1" value="4" /></div>
+            </div>
+            <div class="field">
+              <label>Table Reservation Details / Notes</label>
+              <textarea id="resNotes" rows="2" placeholder="Preferred table, family/group seating, arrival notes..."></textarea>
+            </div>
+            <div class="wa-note">
+              📅 <strong>WhatsApp Table Reservation:</strong> Booking details directly to WhatsApp — reserve a table for any day or time you prefer.
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn-wa" onclick="sendReservationWhatsApp()">💬 Send Reservation to WhatsApp</button>
+              <button type="button" class="btn-gold" onclick="goToPage(4)">Continue to Payment ➔</button>
+            </div>
+          </div>
         </div>
-        <button class="btn-wa" onclick="openCheckout()">Proceed to Order ➔</button>
-    </div>
+      </div>
+    </section>
 
-    <!-- Settings Modal -->
-    <div class="modal-backdrop" id="settingsModal">
-        <div class="modal-card">
-            <div class="modal-top">
-                <h3 class="serif" style="font-size: 1.6rem;">⚙️ Restaurant Settings</h3>
-                <button class="icon-close" onclick="closeModal('settingsModal')">&times;</button>
-            </div>
-            <div class="setting-row">
-                <div>
-                    <strong>Obsidian Dark Mode</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);">Royal Ivory & Gold Dark</div>
-                </div>
-                <input type="checkbox" id="setDark" onchange="toggleTheme(this.checked)" style="width:20px;height:20px;">
-            </div>
-            <div class="setting-row">
-                <div>
-                    <strong>Pure Veg Only</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);">Hide non-vegetarian dishes</div>
-                </div>
-                <input type="checkbox" id="setVegOnly" onchange="renderMenu()" style="width:20px;height:20px;">
-            </div>
-            <div class="setting-row">
-                <div>
-                    <strong>Display Currency</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);">Live converted preview</div>
-                </div>
-                <select id="setCurrency" onchange="saveSettingsAndRender()" style="padding:6px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-royal);">
-                    <option value="INR">INR (₹)</option>
-                    <option value="USD">USD ($)</option>
-                </select>
-            </div>
-            <div class="setting-row">
-                <div>
-                    <strong>Typography Scale</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted);">Adjust reading comfort</div>
-                </div>
-                <select id="setFont" onchange="saveSettingsAndRender()" style="padding:6px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--text-main);border:1px solid var(--border-royal);">
-                    <option value="0.94">Compact</option>
-                    <option value="1" selected>Royal</option>
-                    <option value="1.12">Large</option>
-                </select>
-            </div>
-            <div class="setting-row" style="border:none;flex-direction:column;align-items:flex-start;">
-                <strong>📍 Outlet Address</strong>
-                <span style="font-size:0.88rem;color:var(--text-muted);">The Hungry Bird, Namkum, Ranchi - 835103</span>
-            </div>
+    <!-- PAGE 4: PAYMENT -->
+    <section class="page-view" id="page-4">
+      <div class="container">
+        <div class="section-head">
+          <span class="ornament">✦ Checkout ✦</span>
+          <h2>Select Payment Method</h2>
         </div>
-    </div>
-
-    <!-- Complete Online Order Checkout Modal -->
-    <div class="modal-backdrop" id="checkoutModal">
-        <div class="modal-card">
-            <div class="modal-top">
-                <h3 class="serif" style="font-size: 1.6rem;">🛒 Online Order Checkout</h3>
-                <button class="icon-close" onclick="closeModal('checkoutModal')">&times;</button>
+        <div class="royal-panel">
+          <div class="fk-pay-list" id="fkPaymentList">
+            <div class="fk-pay-card selected" onclick="selectPayment('UPI / QR', this)">
+              <div class="fk-pay-head">
+                <input type="radio" name="fkPay" checked />
+                <div>
+                  <strong>UPI / QR (FamApp, GPay, PhonePe, Paytm)</strong>
+                  <div style="font-size:0.86rem;color:var(--text-muted);">Instant scan &amp; pay to 9279043757@fam</div>
+                </div>
+              </div>
+              <div class="pay-subpanel" style="text-align:center;">
+                <div class="qr-frame"><div id="payPageQr"></div></div>
+                <div style="font-size:0.9rem;">Payable Total: <strong id="payTotalLabel">₹0</strong></div>
+              </div>
             </div>
 
-            <div class="eta-pill-box">
-                ⏱ Estimated Duration: <strong>30 Minutes</strong> (बनने व डिलीवरी का समय)
+            <div class="fk-pay-card" onclick="selectPayment('Credit Card', this)">
+              <div class="fk-pay-head">
+                <input type="radio" name="fkPay" />
+                <div><strong>Credit Card</strong><div style="font-size:0.86rem;color:var(--text-muted);">Visa, Mastercard, RuPay</div></div>
+              </div>
+              <div class="pay-subpanel">
+                <div class="form-grid">
+                  <div class="field"><label>Card Number</label><input type="text" placeholder="XXXX XXXX XXXX XXXX" /></div>
+                  <div class="field"><label>Expiry (MM/YY)</label><input type="text" placeholder="08/29" /></div>
+                  <div class="field"><label>CVV</label><input type="password" maxlength="4" placeholder="123" /></div>
+                </div>
+              </div>
             </div>
 
-            <div class="bill-box" id="billBreakdown"></div>
-
-            <form id="orderForm">
-                <div class="two-col">
-                    <div class="field">
-                        <label for="ordName">Customer Name *</label>
-                        <input type="text" id="ordName" placeholder="पूरा नाम" required>
-                    </div>
-                    <div class="field">
-                        <label for="ordPhone">Mobile / WhatsApp *</label>
-                        <input type="tel" id="ordPhone" placeholder="10-digit number" required>
-                    </div>
+            <div class="fk-pay-card" onclick="selectPayment('Debit Card', this)">
+              <div class="fk-pay-head">
+                <input type="radio" name="fkPay" />
+                <div><strong>Debit Card</strong><div style="font-size:0.86rem;color:var(--text-muted);">Instant bank debit</div></div>
+              </div>
+              <div class="pay-subpanel">
+                <div class="form-grid">
+                  <div class="field"><label>Debit Card Number</label><input type="text" placeholder="XXXX XXXX XXXX XXXX" /></div>
+                  <div class="field"><label>Expiry (MM/YY)</label><input type="text" placeholder="11/28" /></div>
+                  <div class="field"><label>CVV</label><input type="password" maxlength="4" placeholder="123" /></div>
                 </div>
+              </div>
+            </div>
 
-                <div class="two-col">
-                    <div class="field">
-                        <label for="ordMode">Order Mode *</label>
-                        <select id="ordMode" onchange="openCheckout()">
-                            <option value="Home Delivery">Home Delivery (₹40)</option>
-                            <option value="Takeaway / Pickup">Takeaway / Pickup (Free)</option>
-                            <option value="Dine-In Table">Dine-In (रेस्टोरेंट में)</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="ordPayment">Payment Method *</label>
-                        <select id="ordPayment" onchange="updateCheckoutPaymentUI()" required>
-                            <option value="UPI / QR Payment (FamApp)">UPI / QR Payment (FamApp)</option>
-                            <option value="Debit / Credit Card">Debit / Credit Card</option>
-                            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Dynamic Checkout Payment Details Box -->
-                <div class="checkout-pay-box" id="checkoutPayUpi">
-                    <strong style="display:block;margin-bottom:6px;">Scan QR to Pay <span id="upiAmountText">₹0</span></strong>
-                    <div class="qr-frame" style="margin: 8px 0;">
-                        <div id="checkoutUpiQr"></div>
-                    </div>
-                    <div style="font-size:0.84rem;margin-bottom:10px;">
-                        UPI ID: <strong>9279043757@fam</strong>
-                        <button type="button" class="small-btn" onclick="copyUpiId()" style="margin-left:6px;">Copy</button>
-                    </div>
-                    <a id="checkoutUpiBtn" href="upi://pay?pa=9279043757@fam" class="btn-gold" style="display:inline-block;padding:9px 20px;font-size:0.88rem;margin-bottom:12px;">
-                        Pay Now via UPI App
-                    </a>
-                    <div class="field" style="margin-bottom:0;">
-                        <label for="ordUtr">UTR / Transaction ID (पेमेंट के बाद डालें)</label>
-                        <input type="text" id="ordUtr" placeholder="e.g., 435912345678">
-                    </div>
-                </div>
-
-                <div class="checkout-pay-box" id="checkoutPayCard" style="display:none;">
-                    <strong style="display:block;margin-bottom:10px;">Enter Card Details</strong>
-                    <div class="field">
-                        <label>Cardholder Name</label>
-                        <input type="text" id="cardName" placeholder="Name on card">
-                    </div>
-                    <div class="field">
-                        <label>Card Number</label>
-                        <input type="text" id="cardNum" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
-                    </div>
-                    <div class="two-col">
-                        <div class="field" style="margin-bottom:0;">
-                            <label>Expiry (MM/YY)</label>
-                            <input type="text" id="cardExp" maxlength="5" placeholder="12/28">
-                        </div>
-                        <div class="field" style="margin-bottom:0;">
-                            <label>CVV</label>
-                            <input type="password" id="cardCvv" maxlength="4" placeholder="•••">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="two-col">
-                    <div class="field">
-                        <label for="ordSchedule">Delivery Timing *</label>
-                        <select id="ordSchedule" onchange="togglePreferredTime()">
-                            <option value="ASAP (Within 30 mins)">ASAP (30 मिनट के अंदर)</option>
-                            <option value="Scheduled Time">Specific Time (समय चुनें)</option>
-                        </select>
-                    </div>
-                    <div class="field" id="preferredTimeWrap" style="display:none;">
-                        <label for="ordTime">कितने बजे चाहिए? (Time)</label>
-                        <input type="time" id="ordTime">
-                    </div>
-                </div>
-
+            <div class="fk-pay-card" onclick="selectPayment('Net Banking', this)">
+              <div class="fk-pay-head">
+                <input type="radio" name="fkPay" />
+                <div><strong>Net Banking</strong><div style="font-size:0.86rem;color:var(--text-muted);">All major Indian banks</div></div>
+              </div>
+              <div class="pay-subpanel">
                 <div class="field">
-                    <div class="gps-row">
-                        <label for="ordAddress" style="margin:0;flex:1;">Customer Delivery Address & Location *</label>
-                        <button type="button" class="small-btn" onclick="detectGPS()">📡 Use GPS</button>
-                    </div>
-                    <textarea id="ordAddress" rows="2" placeholder="मकान नं, गली, एरिया का पूरा पता लिखें..." required></textarea>
-                    <small id="gpsStatus" style="color:var(--text-muted);font-size:0.78rem;"></small>
+                  <label>Select Bank</label>
+                  <select>
+                    <option>State Bank of India (SBI)</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Axis Bank</option>
+                    <option>Punjab National Bank</option>
+                  </select>
                 </div>
+              </div>
+            </div>
 
-                <div class="two-col">
-                    <div class="field">
-                        <label for="ordLandmark">Landmark (पहचान)</label>
-                        <input type="text" id="ordLandmark" placeholder="पास का मशहूर जगह">
-                    </div>
-                    <div class="field">
-                        <label for="ordPincode">Pincode</label>
-                        <input type="text" id="ordPincode" value="835103" placeholder="835103">
-                    </div>
-                </div>
+            <div class="fk-pay-card" onclick="selectPayment('Cash on Delivery / Pay at Table', this)">
+              <div class="fk-pay-head">
+                <input type="radio" name="fkPay" />
+                <div><strong>Cash on Delivery / Pay at Table</strong><div style="font-size:0.86rem;color:var(--text-muted);">Pay after your order arrives</div></div>
+              </div>
+            </div>
+          </div>
 
-                <div class="field">
-                    <label for="ordNotes">Special Instructions (कुछ खास लिखना हो तो)</label>
-                    <input type="text" id="ordNotes" placeholder="e.g., Less spicy, extra chutney, no onion">
-                </div>
-
-                <button type="submit" class="btn-wa" style="width:100%;padding:13px;font-size:1rem;margin-top:6px;">
-                    Confirm & Send Order on WhatsApp
-                </button>
-            </form>
+          <div style="text-align:center;">
+            <button type="button" class="btn-wa" onclick="confirmOrderAndTrack()">Place Order &amp; Track Live ➔</button>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: LIVE TRACKING -->
+    <section class="page-view" id="page-5">
+      <div class="container">
+        <div class="section-head">
+          <span class="ornament">✦ Google Maps Telemetry ✦</span>
+          <h2>Live Order Tracking</h2>
+        </div>
+        <div class="royal-panel">
+          <div class="map-toolbar">
+            <input type="text" id="mapSearchInput" placeholder="Search Nucleus Mall, Namkum, Ranchi..." style="flex:1;min-width:200px;padding:8px 14px;border-radius:999px;border:1px solid var(--border-royal);background:var(--bg-subtle);color:var(--text-main);" />
+            <button type="button" class="small-btn" onclick="searchGoogleMap()">Search</button>
+            <button type="button" class="small-btn" id="micBtn" onclick="startVoiceSearch()">🎤 Mic</button>
+            <button type="button" class="small-btn" onclick="openCameraModal()">📷 Camera</button>
+            <button type="button" class="small-btn" onclick="locateMapGps()">📍 GPS</button>
+          </div>
+
+          <iframe
+            id="googleMapFrame"
+            class="gmap-frame"
+            loading="lazy"
+            allow="geolocation; camera; microphone"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Namkum%2C%20Ranchi&output=embed"
+          ></iframe>
+
+          <div class="status-strip">
+            <span>🛵 Tracking: <strong id="trackStatusText">Local Google Maps Mode (Place an order to track Rohit)</strong></span>
+            <span id="mapActionStatus" style="color:var(--text-muted);">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: QUIZ FIRST, THEN FEEDBACK -->
+    <section class="page-view" id="page-6">
+      <div class="container">
+        <div class="section-head">
+          <span class="ornament">✦ Rewards &amp; Review ✦</span>
+          <h2>Foodie Quiz &amp; Feedback</h2>
+        </div>
+
+        <div class="royal-panel" style="margin-bottom:24px;">
+          <div class="coins-banner">
+            <span>🪙 Hungry Bird Gold Coins: <strong id="coinBalance">0</strong></span>
+            <span id="coinDiscountLabel">Discount: ₹0 (1,000 coins = ₹10 off)</span>
+          </div>
+          <h3 class="serif" style="font-size:1.6rem;margin-bottom:6px;">🎯 Daily 5-Question Food Quiz</h3>
+          <p style="margin-bottom:14px;color:var(--text-muted);font-size:0.9rem;">
+            +4 coins per right answer, -4 coins per wrong answer.
+          </p>
+          <div id="quizSetContainer"></div>
+          <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="small-btn" onclick="loadNewQuizSet()">New 5 Questions</button>
+            <span id="quizScoreText" style="font-weight:700;"></span>
+          </div>
+        </div>
+
+        <div class="royal-panel" style="text-align:center;">
+          <h3 class="serif" style="font-size:1.6rem;">Rate Your Experience</h3>
+          <div class="star-row" id="starRow">
+            <button type="button" class="star-btn" onclick="setRating(1)">★</button>
+            <button type="button" class="star-btn" onclick="setRating(2)">★</button>
+            <button type="button" class="star-btn" onclick="setRating(3)">★</button>
+            <button type="button" class="star-btn" onclick="setRating(4)">★</button>
+            <button type="button" class="star-btn" onclick="setRating(5)">★</button>
+          </div>
+          <div class="field"><textarea id="feedbackText" rows="2" placeholder="Share your feedback..."></textarea></div>
+          <button type="button" class="btn-gold" onclick="submitFeedback()">Submit Feedback</button>
+          <p id="feedbackMsg" style="margin-top:10px;color:var(--gold-deep);font-weight:600;"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Cart Dock -->
+  <div class="cart-dock" id="cartDock">
+    <div>
+      <div id="cartCountLabel">0 dishes</div>
+      <div>Total: <strong id="cartTotalLabel" style="color:var(--gold-soft);">₹0</strong></div>
     </div>
+    <button type="button" class="btn-wa" onclick="goToPage(3)">Checkout ➔</button>
+  </div>
 
-    <script>
-        const RESTAURANT_WHATSAPP = "919279043757";
-        const UPI_ID = "9279043757@fam";
-        const ORDER_DURATION = "30 Minutes";
-        const USD_RATE = 85;
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-top">
+        <h3 class="serif" style="font-size:1.5rem;">⚙️ Settings</h3>
+        <button class="icon-close" onclick="closeModal('settingsModal')">&times;</button>
+      </div>
+      <div class="setting-row">
+        <strong>Obsidian Dark Mode</strong>
+        <input type="checkbox" id="setDark" onchange="toggleTheme(this.checked)" />
+      </div>
+      <div class="setting-row">
+        <strong>Pure Veg Only</strong>
+        <input type="checkbox" id="setVegOnly" onchange="renderMenu()" />
+      </div>
+    </div>
+  </div>
 
-        // Exactly 30 Food Items (Street Food, Gen-Z Favorites, Royal Classics & Sweets)
-        const MENU_ITEMS = [
-            // Starters & Snacks (6)
-            { id: "samosa", name: "Crispy Punjabi Samosa (2 pcs)", price: 40, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Golden flaky pastry stuffed with spiced potatoes, peas & mint chutney." },
-            { id: "kachori", name: "Khasta Kachori with Sabzi", price: 50, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Crispy dal-stuffed kachori served with tangy aloo gravy." },
-            { id: "bread-chop", name: "Kolkata Bread Chop (2 pcs)", price: 45, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Spiced potato-filled bread pakora fried golden and crunchy." },
-            { id: "veg-cutlet", name: "Royal Veg Cutlet (2 pcs)", price: 70, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Beetroot, carrot & potato patties coated in crisp breadcrumbs." },
-            { id: "paneer-chilli", name: "Paneer Chilli", price: 210, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Wok-seared cottage cheese glazed with roasted garlic & chili." },
-            { id: "paneer-tikka", name: "Paneer Tikka", price: 220, cat: "Starters & Snacks", type: "veg", eta: ORDER_DURATION, desc: "Clay-oven charred cottage cheese in saffron-yogurt marinade." },
+  <!-- Admin Panel Modal (PIN + Menu + Trash + Change PIN) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 class="serif" style="font-size:1.5rem;">🔐 Admin Panel</h3>
+        <button class="icon-close" onclick="closeModal('adminModal')">&times;</button>
+      </div>
 
-            // Momos & Street Food (6)
-            { id: "steam-momo", name: "Veg Steamed Momos (6 pcs)", price: 80, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Soft hand-pleated dumplings served with fiery red chili chutney." },
-            { id: "fried-momo", name: "Deep Fried Momos (6 pcs)", price: 100, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Ultra-crispy golden fried momos with creamy mayo & spicy dip." },
-            { id: "kurkure-momo", name: "Kurkure Momos (6 pcs)", price: 130, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Gen-Z favorite crunchy cornflake-coated momos with schezwan sauce." },
-            { id: "veg-manchurian", name: "Veg Manchurian (Dry/Gravy)", price: 160, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Crisp garden dumplings tossed in umami soy-ginger glaze." },
-            { id: "chilli-potato", name: "Honey Chilli Potato", price: 140, cat: "Momos & Street Food", type: "veg", eta: ORDER_DURATION, desc: "Crispy potato fingers tossed in sweet honey, sesame & chili glaze." },
-            { id: "chicken-tikka", name: "Chicken Tikka", price: 260, cat: "Momos & Street Food", type: "nonveg", eta: ORDER_DURATION, desc: "Succulent tandoori morsels finished with smoked butter." },
+      <div id="adminGate">
+        <div class="field">
+          <label>Enter Admin PIN</label>
+          <input type="password" id="adminPinInput" maxlength="16" placeholder="Enter Admin PIN" />
+        </div>
+        <button type="button" class="btn-gold" onclick="unlockAdmin()">Unlock Admin Panel</button>
+      </div>
 
-            // Rolls & Noodles (6)
-            { id: "veg-roll", name: "Crispy Veg Roll", price: 70, cat: "Rolls & Noodles", type: "veg", eta: ORDER_DURATION, desc: "Flaky paratha wrap loaded with spiced veggies, onions & tangy sauce." },
-            { id: "egg-roll", name: "Double Egg Roll", price: 90, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Classic street-style flaky paratha layered with two spiced eggs." },
-            { id: "chicken-roll", name: "Smoky Chicken Roll", price: 130, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Juicy tandoori chicken chunks wrapped with mint mayo & pickled onion." },
-            { id: "veg-chowmein", name: "Street-Style Veg Chowmein", price: 110, cat: "Rolls & Noodles", type: "veg", eta: ORDER_DURATION, desc: "Wok-tossed smoky noodles with crunchy cabbage, capsicum & soy." },
-            { id: "egg-chowmein", name: "Egg Chowmein", price: 130, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "High-flame tossed noodles loaded with scrambled eggs & black pepper." },
-            { id: "chicken-chowmein", name: "Chicken Hakka Chowmein", price: 160, cat: "Rolls & Noodles", type: "nonveg", eta: ORDER_DURATION, desc: "Savory street noodles tossed with tender shredded chicken & chili oil." },
+      <div id="adminBody" style="display:none;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="small-btn active-lens" id="adminTabMenu" onclick="switchAdminTab('menu')">Dishes &amp; Add New</button>
+          <button type="button" class="small-btn" id="adminTabTrash" onclick="switchAdminTab('trash')">Deleted / Restore (<span id="adminTrashCount">0</span>)</button>
+          <button type="button" class="small-btn" id="adminTabPin" onclick="switchAdminTab('pin')">Change PIN</button>
+        </div>
 
-            // Main Course (6)
-            { id: "paneer-butter-masala", name: "Paneer Butter Masala", price: 250, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Velvety heirloom tomato reduction with soft paneer cubes." },
-            { id: "dal-makhani", name: "Dal Makhani", price: 200, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "24-hour slow-simmered black lentils, churned cream & ghee." },
-            { id: "butter-chicken", name: "Butter Chicken", price: 320, cat: "Main Course", type: "nonveg", eta: ORDER_DURATION, desc: "Royal shredded tandoori chicken in spiced makhani gravy." },
-            { id: "veg-biryani", name: "Royal Veg Biryani", price: 210, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Long-grain basmati dum-cooked with mint, kewra & saffron." },
-            { id: "butter-naan", name: "Butter Naan", price: 45, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Leavened tandoor bread brushed with cultured butter." },
-            { id: "masala-dosa", name: "Masala Dosa", price: 120, cat: "Main Course", type: "veg", eta: ORDER_DURATION, desc: "Crisp fermented crepe with spiced potato & coconut chutney." },
+        <div id="adminSectionMenu">
+          <div class="add-dish-box">
+            <h4 class="serif" style="font-size:1.35rem;margin-bottom:10px;">➕ Add New Dish to Menu</h4>
+            <div class="form-grid">
+              <div class="field"><label>Dish Name</label><input type="text" id="newDishName" placeholder="e.g., Paneer Lababdar" /></div>
+              <div class="field"><label>Price (₹)</label><input type="number" id="newDishPrice" min="1" placeholder="220" /></div>
+              <div class="field"><label>Discount (%)</label><input type="number" id="newDishDiscount" min="0" max="90" value="0" /></div>
+              <div class="field"><label>Category</label><select id="newDishCategory"></select></div>
+              <div class="field">
+                <label>Type</label>
+                <select id="newDishType">
+                  <option value="veg">Veg</option>
+                  <option value="nonveg">Non-Veg</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>Description</label><input type="text" id="newDishDesc" placeholder="Short description of the dish" /></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn-gold" onclick="addNewDishFromAdmin()">Add Dish</button>
+              <span id="addDishMsg" style="font-size:0.86rem;color:var(--gold-deep);font-weight:600;"></span>
+            </div>
+          </div>
 
-            // Sweets & Drinks (6)
-            { id: "gulab-jamun", name: "Gulab Jamun (2 pcs)", price: 70, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Warm khoya spheres steeped in cardamom rose syrup." },
-            { id: "rasmalai", name: "Saffron Rasmalai (2 pcs)", price: 95, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Soft chenna discs soaked in chilled kesar-pista sweet milk." },
-            { id: "jalebi", name: "Hot Crispy Jalebi (100g)", price: 60, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Spiral golden jalebis dipped in warm saffron sugar syrup." },
-            { id: "cold-coffee", name: "Classic Cold Coffee", price: 110, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Chilled espresso blend crowned with dark cocoa." },
-            { id: "lime-soda", name: "Fresh Lime Soda", price: 60, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Sparkling citrus refresher — sweet, salted, or nimbu-pani." },
-            { id: "masala-chai", name: "Kulhad Masala Chai", price: 35, cat: "Sweets & Drinks", type: "veg", eta: ORDER_DURATION, desc: "Aromatic ginger-cardamom tea served in a traditional clay kulhad." }
-        ];
+          <input type="search" id="adminDishSearch" class="search-input" style="max-width:100%;width:100%;margin-bottom:10px;" placeholder="Filter dish to edit price, discount, stock, or delete..." oninput="renderAdminDishes()" />
+          <div id="adminDishList"></div>
+        </div>
 
-        const state = { category: "all", cart: {}, currency: "INR", dark: false };
+        <div id="adminSectionTrash" style="display:none;">
+          <div id="adminTrashList"></div>
+        </div>
 
-        function formatMoney(inrAmount) {
-            return state.currency === "USD" ? "$" + (inrAmount / USD_RATE).toFixed(2) : "₹" + inrAmount;
-        }
+        <div id="adminSectionPin" style="display:none;">
+          <div class="field"><label>Current Admin PIN</label><input type="password" id="currentAdminPin" placeholder="Enter current PIN" /></div>
+          <div class="field"><label>New Admin PIN (more than 4 characters)</label><input type="password" id="newAdminPin" placeholder="Enter new PIN" /></div>
+          <div class="field"><label>Confirm New Admin PIN</label><input type="password" id="confirmAdminPin" placeholder="Re-enter new PIN" /></div>
+          <button type="button" class="btn-gold" onclick="saveNewAdminPin()">Update Admin PIN</button>
+          <p id="adminPinMsg" style="margin-top:8px;font-size:0.88rem;color:var(--gold-deep);"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        function handleHeroOrderClick() {
-            const { count } = getTotals();
-            if (count > 0) {
-                openCheckout();
-            } else {
-                document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth" });
-            }
-        }
+  <div class="toast" id="toast"></div>
 
-        function switchPreviewPay(mode, btn) {
-            document.querySelectorAll(".pay-tab-btn").forEach(b => b.classList.remove("active"));
-            document.querySelectorAll(".pay-panel").forEach(p => p.classList.remove("active"));
-            if (btn) btn.classList.add("active");
-            document.getElementById(`payPanel-${mode}`).classList.add("active");
-        }
+  <footer>
+    <p class="serif" style="font-size:1.25rem;color:var(--gold-soft);">The Hungry Bird — Founder: Rohit</p>
+    <p>Namkum, Ranchi - 835103 • 9:00 AM – 11:00 PM</p>
+  </footer>
 
-        function copyUpiId() {
-            navigator.clipboard.writeText(UPI_ID).then(() => {
-                alert("UPI ID copied: " + UPI_ID);
-            });
-        }
+  <script>
+    const DEFAULT_PIN = "2601632";
+    const UPI_ID = "9279043757@fam";
+    const OWNER_WHATSAPP = "919279043757";
+    const CATEGORIES = [
+      "Starters & Snacks", "Momos & Street Food", "Rolls & Noodles", "Biryani & Rice",
+      "Curries & Gravies", "Breads & Rotis", "Tandoor & Grills", "Chinese Specials",
+      "Pizza & Pasta", "Burgers & Sandwiches", "Soups & Salads", "Chaat & Combos",
+      "Sweets & Desserts", "Beverages & Shakes"
+    ];
+    const BASE_DISHES = [
+      ["Crispy Punjabi Samosa (2 pcs)", 40, "veg", "Flaky golden pastry stuffed with spiced potatoes and green peas."],
+      ["Khasta Kachori with Sabzi", 50, "veg", "Crisp lentil kachori paired with tangy aloo masala gravy."],
+      ["Veg Steamed Momos (6 pcs)", 80, "veg", "Soft dumplings filled with finely chopped veggies and herbs."],
+      ["Kurkure Momos (6 pcs)", 130, "veg", "Crunchy breadcrumb-coated momos served with fiery red chutney."],
+      ["Double Egg Roll", 90, "nonveg", "Paratha wrapped with two whisked eggs, onions, and mint sauce."],
+      ["Smoky Chicken Roll", 130, "nonveg", "Char-grilled chicken tikka rolled in flaky laccha paratha."],
+      ["Royal Veg Biryani", 210, "veg", "Aromatic basmati rice slow-cooked with saffron, herbs, and paneer."],
+      ["Paneer Butter Masala", 240, "veg", "Velvety tomato-cashew gravy finished with butter and kasuri methi."],
+      ["Butter Naan", 55, "veg", "Tandoor-baked leavened flatbread brushed with melted butter."],
+      ["Paneer Tikka", 230, "veg", "Charcoal-roasted cottage cheese cubes marinated in yogurt spices."],
+      ["Honey Chilli Potato", 140, "veg", "Crispy potato batons tossed in sweet-spicy sesame glaze."],
+      ["Farmhouse Pizza", 260, "veg", "Wood-fired crust topped with bell peppers, olives, corn, and mozzarella."],
+      ["Classic Cold Coffee", 110, "veg", "Chilled frothy coffee blended with cream and cocoa dust."],
+      ["Hot Crispy Jalebi", 60, "veg", "Spiral saffron batter fried crisp and soaked in warm cardamom syrup."]
+    ];
+    const INITIAL_MENU = Array.from({ length: 150 }, (_, i) => {
+      const base = BASE_DISHES[i % BASE_DISHES.length];
+      const cat = CATEGORIES[i % CATEGORIES.length];
+      const variant = i >= BASE_DISHES.length ? ` Special #${Math.floor(i / BASE_DISHES.length) + 1}` : "";
+      return {
+        id: `dish-${i + 1}`,
+        name: `${base[0]}${variant}`,
+        price: base[1] + (i % 6) * 15,
+        discount: 0,
+        outOfStock: false,
+        deleted: false,
+        type: base[2],
+        cat,
+        desc: base[3]
+      };
+    });
+    const QUIZ_POOL = [
+      ["Which spice gives biryani its classic golden aroma?", ["Saffron", "Clove oil", "Star anise", "Mustard seed"], 0],
+      ["What temperature zone is generally unsafe for cooked food?", ["Danger Zone (5°C–60°C)", "Freezer Zone", "Boiling Point", "Dry Pantry"], 0],
+      ["Which Indian bread is traditionally baked on a clay tandoor wall?", ["Naan", "Puri", "Appam", "Pathiri"], 0],
+      ["What does 'mise en place' mean in a kitchen?", ["Prepping ingredients before cooking", "Plating desserts", "Washing dishes", "Menu pricing"], 0],
+      ["Which herb is commonly used to garnish butter chicken?", ["Coriander leaves", "Rosemary", "Sage", "Dill"], 0],
+      ["Which dairy product is reduced to make traditional rabri?", ["Milk", "Curd", "Butter", "Whey"], 0],
+      ["What helps prevent cut apples from browning quickly?", ["Lemon juice", "Salt water", "Sugar syrup", "Warm oil"], 0],
+      ["Which cooking method uses dry heat in an oven?", ["Baking", "Poaching", "Steaming", "Blanching"], 0],
+      ["Where is The Hungry Bird heritage kitchen located?", ["Namkum, Ranchi", "Jaipur", "Surat", "Indore"], 0],
+      ["Which tempering technique uses hot oil and whole spices?", ["Tadka", "Marination", "Braising", "Smoking"], 0]
+    ];
 
-        function setCategory(cat, btn) {
-            state.category = cat;
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            if (btn) btn.classList.add("active");
-            renderMenu();
-        }
+    const state = {
+      page: 1,
+      category: "all",
+      menu: JSON.parse(localStorage.getItem("hb_menu_v8") || "null") || INITIAL_MENU,
+      pin: localStorage.getItem("hb_admin_pin_v8") || DEFAULT_PIN,
+      cart: {},
+      payment: "UPI / QR",
+      activeOrder: null,
+      orders: JSON.parse(localStorage.getItem("hb_orders_v8") || "[]"),
+      coins: Number(localStorage.getItem("hb_coins_v8") || "0"),
+      cameraStream: null,
+      cameraFacing: "environment",
+      videoDevices: [],
+      deviceIndex: 0,
+      gpsLock: null
+    };
 
-        function renderMenu() {
-            const query = (document.getElementById("menuSearch").value || "").trim().toLowerCase();
-            const vegOnly = document.getElementById("setVegOnly").checked;
-            const container = document.getElementById("menuContainer");
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
-            const filtered = MENU_ITEMS.filter(item => {
-                const matchCat = state.category === "all" || item.cat === state.category;
-                const matchVeg = !vegOnly || item.type === "veg";
-                const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-                return matchCat && matchVeg && matchQuery;
-            });
+    function saveMenu() { localStorage.setItem("hb_menu_v8", JSON.stringify(state.menu)); }
+    function getEffectivePrice(d) {
+      const disc = Math.max(0, Math.min(90, Number(d.discount || 0)));
+      return Math.max(1, Math.round(d.price * (1 - disc / 100)));
+    }
 
-            if (!filtered.length) {
-                container.innerHTML = `<div class="royal-panel" style="text-align:center;">No dishes match your filter.</div>`;
-                return;
-            }
+    function goToPage(num) {
+      state.page = Math.max(1, Math.min(6, num));
+      document.querySelectorAll(".page-view").forEach((el, idx) => el.classList.toggle("active", idx + 1 === state.page));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (state.page === 4) renderPaymentQr();
+      if (state.page === 5) updateTrackingBanner();
+      if (state.page === 6) updateCoinUi();
+    }
+    function nextPage() { goToPage(state.page === 6 ? 1 : state.page + 1); }
+    function prevPage() { goToPage(state.page === 1 ? 6 : state.page - 1); }
 
-            const grouped = {};
-            filtered.forEach(item => {
-                if (!grouped[item.cat]) grouped[item.cat] = [];
-                grouped[item.cat].push(item);
-            });
+    let touchStartX = 0, touchStartY = 0;
+    const shell = document.getElementById("swipeShell");
+    shell.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    shell.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 95 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+        dx < 0 ? nextPage() : prevPage();
+      }
+    }, { passive: true });
 
-            container.innerHTML = Object.entries(grouped).map(([cat, items]) => `
-                <h3 class="category-label">
-                    <span>${cat}</span>
-                    <span style="font-size:0.85rem;font-family:'Plus Jakarta Sans',sans-serif;opacity:0.7;">${items.length} dishes</span>
-                </h3>
-                <div class="menu-grid">
-                    ${items.map(item => {
-                        const qty = state.cart[item.id]?.qty || 0;
-                        return `
-                            <article class="dish-card">
-                                <div>
-                                    <div class="dish-top">
-                                        <div class="dish-name">
-                                            <span class="diet-dot ${item.type}"></span>
-                                            <span>${item.name}</span>
-                                        </div>
-                                        <span class="dish-price">${formatMoney(item.price)}</span>
-                                    </div>
-                                    <span class="dish-eta">⏱ ${item.eta}</span>
-                                    <p class="dish-desc">${item.desc}</p>
-                                </div>
-                                <div class="dish-footer">
-                                    <span style="font-size:0.82rem;color:var(--text-muted);">
-                                        ${qty > 0 ? `Subtotal: <b>${formatMoney(qty * item.price)}</b>` : "Tap + to add"}
-                                    </span>
-                                    <div class="qty-box">
-                                        <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
-                                        <span class="qty-val">${qty}</span>
-                                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
-                                    </div>
-                                </div>
-                            </article>
-                        `;
-                    }).join("")}
+    function buildTabs() {
+      const activeCount = state.menu.filter(d => !d.deleted).length;
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = `<button type="button" class="tab-btn active" onclick="selectCat('all', this)">All (${activeCount})</button>` +
+        CATEGORIES.map(c => `<button type="button" class="tab-btn" onclick="selectCat('${c}', this)">${c}</button>`).join("");
+    }
+    function populateAdminCategorySelect() {
+      const sel = document.getElementById("newDishCategory");
+      if (!sel) return;
+      sel.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+    function selectCat(cat, btn) {
+      state.category = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById("menuSearch").value || "").trim().toLowerCase();
+      const vegOnly = document.getElementById("setVegOnly").checked;
+      const list = state.menu.filter(d =>
+        !d.deleted &&
+        (state.category === "all" || d.cat === state.category) &&
+        (!vegOnly || d.type === "veg") &&
+        (!q || d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q))
+      );
+      const grouped = {};
+      list.forEach(d => (grouped[d.cat] = grouped[d.cat] || []).push(d));
+      document.getElementById("menuContainer").innerHTML = Object.entries(grouped).map(([cat, items]) => `
+        <h3 class="category-label"><span>${cat}</span><span style="font-size:0.85rem;opacity:0.7;">${items.length}</span></h3>
+        <div class="menu-grid">
+          ${items.map(d => {
+            const qty = state.cart[d.id] || 0;
+            const finalPrice = getEffectivePrice(d);
+            return `
+              <article class="dish-card">
+                <div>
+                  <div class="dish-top">
+                    <div class="dish-name">
+                      <span class="diet-dot ${d.type}"></span>
+                      <span>${d.name}</span>
+                      ${d.outOfStock ? `<span class="badge-oos">Out of Stock</span>` : ""}
+                    </div>
+                    <span class="dish-price">₹${finalPrice}${d.discount ? ` <small style="text-decoration:line-through;opacity:0.65;">₹${d.price}</small>` : ""}</span>
+                  </div>
+                  <p class="dish-desc">${d.desc}</p>
                 </div>
-            `).join("");
-        }
-
-        function changeQty(id, delta) {
-            const dish = MENU_ITEMS.find(d => d.id === id);
-            if (!dish) return;
-            const next = Math.max(0, (state.cart[id]?.qty || 0) + delta);
-            if (next === 0) delete state.cart[id];
-            else state.cart[id] = { dish, qty: next };
-            renderMenu();
-            renderCartDock();
-        }
-
-        function getTotals() {
-            let count = 0, subtotal = 0;
-            Object.values(state.cart).forEach(({ dish, qty }) => {
-                count += qty;
-                subtotal += dish.price * qty;
-            });
-            const mode = document.getElementById("ordMode")?.value || "Home Delivery";
-            const delivery = (count > 0 && mode === "Home Delivery") ? 40 : 0;
-            const gst = Math.round(subtotal * 0.05);
-            return { count, subtotal, delivery, gst, grand: subtotal + delivery + gst };
-        }
-
-        function renderCartDock() {
-            const { count, grand } = getTotals();
-            document.getElementById("cartSummaryLabel").textContent = `${count} ${count === 1 ? "dish" : "dishes"} • ⏱ 30 mins`;
-            document.getElementById("cartGrandTotal").textContent = formatMoney(grand);
-            document.getElementById("cartDock").classList.toggle("visible", count > 0);
-        }
-
-        function togglePreferredTime() {
-            const isScheduled = document.getElementById("ordSchedule").value === "Scheduled Time";
-            document.getElementById("preferredTimeWrap").style.display = isScheduled ? "flex" : "none";
-            document.getElementById("ordTime").required = isScheduled;
-        }
-
-        function updateCheckoutPaymentUI() {
-            const method = document.getElementById("ordPayment").value;
-            const upiBox = document.getElementById("checkoutPayUpi");
-            const cardBox = document.getElementById("checkoutPayCard");
-            upiBox.style.display = method.includes("UPI") ? "block" : "none";
-            cardBox.style.display = method.includes("Card") ? "block" : "none";
-        }
-
-        function openCheckout() {
-            const { count, subtotal, delivery, gst, grand } = getTotals();
-            if (!count) return;
-            const lines = Object.values(state.cart).map(({ dish, qty }) =>
-                `<div class="bill-line"><span>${dish.name} × ${qty}</span><span>${formatMoney(dish.price * qty)}</span></div>`
-            ).join("");
-            document.getElementById("billBreakdown").innerHTML = `
-                ${lines}
-                <div class="bill-line" style="margin-top:8px;color:var(--text-muted);"><span>Subtotal</span><span>${formatMoney(subtotal)}</span></div>
-                <div class="bill-line" style="color:var(--text-muted);"><span>GST (5%)</span><span>${formatMoney(gst)}</span></div>
-                <div class="bill-line" style="color:var(--text-muted);"><span>Delivery</span><span>${formatMoney(delivery)}</span></div>
-                <div class="bill-total"><span>Grand Total</span><span>${formatMoney(grand)}</span></div>
+                <div class="dish-footer">
+                  <span style="font-size:0.82rem;color:var(--text-muted);">${qty ? `Subtotal: <b>₹${qty * finalPrice}</b>` : (d.outOfStock ? "Unavailable" : "Tap + to add")}</span>
+                  <div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="changeQty('${d.id}', -1)">−</button>
+                    <span class="qty-val">${qty}</span>
+                    <button type="button" class="qty-btn" ${d.outOfStock ? "disabled" : ""} onclick="changeQty('${d.id}', 1)">+</button>
+                  </div>
+                </div>
+              </article>
             `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
 
-            // Update Dynamic UPI QR with Exact Grand Total
-            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=The%20Hungry%20Bird&am=${grand}&cu=INR`;
-            document.getElementById("upiAmountText").textContent = formatMoney(grand);
-            document.getElementById("checkoutUpiBtn").href = upiUrl;
-            const qrWrap = document.getElementById("checkoutUpiQr");
-            qrWrap.innerHTML = "";
-            new QRCode(qrWrap, { text: upiUrl, width: 150, height: 150, colorDark: "#161412", colorLight: "#ffffff" });
+    function changeQty(id, delta) {
+      const dish = state.menu.find(d => d.id === id);
+      if (!dish || (delta > 0 && dish.outOfStock)) return;
+      const next = Math.max(0, (state.cart[id] || 0) + delta);
+      if (next === 0) delete state.cart[id];
+      else state.cart[id] = next;
+      renderMenu();
+      renderCart();
+    }
+    function getCartTotal() {
+      return Object.entries(state.cart).reduce((sum, [id, qty]) => {
+        const d = state.menu.find(x => x.id === id && !x.deleted);
+        return sum + (d ? getEffectivePrice(d) * qty : 0);
+      }, 0);
+    }
+    function getCartSummaryText() {
+      const lines = Object.entries(state.cart)
+        .map(([id, qty]) => {
+          const d = state.menu.find(x => x.id === id && !x.deleted);
+          return d ? `- ${d.name} x${qty} (₹${getEffectivePrice(d) * qty})` : null;
+        })
+        .filter(Boolean);
+      return lines.length ? lines.join("\n") : "No items selected yet";
+    }
+    function renderCart() {
+      const count = Object.values(state.cart).reduce((a, b) => a + b, 0);
+      document.getElementById("cartCountLabel").textContent = `${count} ${count === 1 ? "dish" : "dishes"}`;
+      document.getElementById("cartTotalLabel").textContent = `₹${getCartTotal()}`;
+      document.getElementById("cartDock").classList.toggle("visible", count > 0);
+    }
 
-            updateCheckoutPaymentUI();
-            openModal("checkoutModal");
+    function switchCustomerMode(mode) {
+      ["online", "dinein", "reservation"].forEach(m => {
+        document.getElementById(`mode-${m}`).style.display = m === mode ? "block" : "none";
+        document.getElementById(`modeBtn-${m}`).classList.toggle("active", m === mode);
+      });
+      const banner = document.getElementById("etaBanner");
+      if (mode === "online") { banner.style.display = "block"; banner.textContent = "Online Delivery: 60 Min"; }
+      else if (mode === "dinein") { banner.style.display = "block"; banner.textContent = "Dine-In Table: 30 Min (Pay After Meal or Now)"; }
+      else { banner.style.display = "block"; banner.textContent = "Table Reservation — Booking Details Directly to WhatsApp"; }
+    }
+
+    function openWhatsAppMessage(text) {
+      const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function sendDineInWhatsApp() {
+      const name = (document.getElementById("diName").value || "Guest").trim();
+      const phone = (document.getElementById("diPhone").value || "Not provided").trim();
+      const table = (document.getElementById("diTable").value || "Not assigned").trim();
+      const guests = (document.getElementById("diGuests").value || "1").trim();
+      const notes = (document.getElementById("diNotes").value || "None").trim();
+      const total = getCartTotal();
+      const msg = [
+        "🍽️ *The Hungry Bird — Dine-In Order (Pay After Meal)*",
+        `Guest: ${name}`,
+        `Phone: ${phone}`,
+        `Table No: ${table}`,
+        `Guests: ${guests}`,
+        `Items:\n${getCartSummaryText()}`,
+        `Estimated Total: ₹${total}`,
+        `Instructions: ${notes}`
+      ].join("\n");
+      openWhatsAppMessage(msg);
+    }
+
+    function sendReservationWhatsApp() {
+      const name = (document.getElementById("resName").value || "Guest").trim();
+      const phone = (document.getElementById("resPhone").value || "Not provided").trim();
+      const date = (document.getElementById("resDate").value || "Flexible").trim();
+      const time = (document.getElementById("resTime").value || "Flexible").trim();
+      const guests = (document.getElementById("resGuests").value || "1").trim();
+      const notes = (document.getElementById("resNotes").value || "None").trim();
+      const msg = [
+        "📅 *The Hungry Bird — Table Reservation*",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Date: ${date}`,
+        `Time: ${time}`,
+        `Guests: ${guests}`,
+        `Notes: ${notes}`
+      ].join("\n");
+      openWhatsAppMessage(msg);
+    }
+
+    function selectPayment(method, card) {
+      state.payment = method;
+      document.querySelectorAll(".fk-pay-card").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+      if (method.includes("UPI")) renderPaymentQr();
+    }
+    function renderPaymentQr() {
+      const total = getCartTotal();
+      document.getElementById("payTotalLabel").textContent = `₹${total}`;
+      const wrap = document.getElementById("payPageQr");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      new QRCode(wrap, { text: `upi://pay?pa=${UPI_ID}&pn=The%20Hungry%20Bird&am=${total}&cu=INR`, width: 148, height: 148 });
+    }
+    function confirmOrderAndTrack() {
+      const rec = { id: "HB-" + Date.now().toString().slice(-5), total: getCartTotal(), payment: state.payment, rider: "Rohit" };
+      state.activeOrder = rec;
+      state.orders.unshift(rec);
+      localStorage.setItem("hb_orders_v8", JSON.stringify(state.orders));
+      goToPage(5);
+    }
+    function updateTrackingBanner() {
+      document.getElementById("trackStatusText").textContent = state.activeOrder
+        ? `Order ${state.activeOrder.id} • Delivery Partner: Rohit (Live)`
+        : "Local Google Maps Mode (Place an order to track Rohit)";
+    }
+
+    function setGoogleMapQuery(query) {
+      document.getElementById("googleMapFrame").src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+      document.getElementById("mapActionStatus").textContent = `Showing: ${query}`;
+    }
+    function searchGoogleMap() {
+      const q = (document.getElementById("mapSearchInput").value || "").trim();
+      if (!q) return;
+      setGoogleMapQuery(q.toLowerCase().includes("ranchi") ? q : `${q}, Ranchi`);
+    }
+
+    function getCurrentPositionPromise() {
+      return new Promise((resolve, reject) => {
+        if (!navigator.geolocation) return reject(new Error("Geolocation not supported"));
+        if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+          return reject(new Error("HTTPS required for GPS"));
         }
-
-        function detectGPS() {
-            const status = document.getElementById("gpsStatus");
-            if (!navigator.geolocation) {
-                status.textContent = "GPS not supported on this device.";
-                return;
-            }
-            status.textContent = "Fetching live location...";
-            navigator.geolocation.getCurrentPosition(
-                pos => {
-                    const { latitude, longitude } = pos.coords;
-                    const mapsLink = `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`;
-                    const addr = document.getElementById("ordAddress");
-                    addr.value = (addr.value ? addr.value + " | " : "") + `GPS: ${mapsLink}`;
-                    status.textContent = "Live GPS pin attached.";
-                },
-                () => { status.textContent = "Location permission denied — please type address manually."; }
-            );
-        }
-
-        document.getElementById("orderForm").addEventListener("submit", e => {
-            e.preventDefault();
-            const { subtotal, delivery, gst, grand } = getTotals();
-            const name = document.getElementById("ordName").value.trim();
-            const phone = document.getElementById("ordPhone").value.trim();
-            const mode = document.getElementById("ordMode").value;
-            const payment = document.getElementById("ordPayment").value;
-            const utr = document.getElementById("ordUtr").value.trim();
-            const schedule = document.getElementById("ordSchedule").value;
-            const prefTime = document.getElementById("ordTime").value;
-            const address = document.getElementById("ordAddress").value.trim();
-            const landmark = document.getElementById("ordLandmark").value.trim();
-            const pincode = document.getElementById("ordPincode").value.trim();
-            const notes = document.getElementById("ordNotes").value.trim();
-
-            const timingText = schedule === "Scheduled Time" && prefTime
-                ? `Scheduled for ${prefTime} (Est. Prep: ${ORDER_DURATION})`
-                : `ASAP — Within ${ORDER_DURATION}`;
-
-            let msg = `*The Hungry Bird* (Namkum, Ranchi - 835103)%0A*NEW ONLINE ORDER*%0A--------------------------------%0A`;
-            Object.values(state.cart).forEach(({ dish, qty }) => {
-                msg += `• ${encodeURIComponent(dish.name)} x ${qty} = ₹${dish.price * qty}%0A`;
-            });
-            msg += `--------------------------------%0ASubtotal: ₹${subtotal}%0AGST (5%): ₹${gst}%0ADelivery: ₹${delivery}%0A*Grand Total: ₹${grand}*%0A%0A`;
-            msg += `*Order Mode:* ${encodeURIComponent(mode)}%0A`;
-            msg += `*Payment Method:* ${encodeURIComponent(payment)}%0A`;
-            if (utr) msg += `*UTR / Txn ID:* ${encodeURIComponent(utr)}%0A`;
-            msg += `*Timing / Duration:* ${encodeURIComponent(timingText)}%0A%0A`;
-            msg += `*CUSTOMER DETAILS*%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0A`;
-            if (landmark) msg += `Landmark: ${encodeURIComponent(landmark)}%0A`;
-            if (pincode) msg += `Pincode: ${encodeURIComponent(pincode)}%0A`;
-            if (notes) msg += `Instructions: ${encodeURIComponent(notes)}%0A`;
-
-            window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`, "_blank");
-            closeModal("checkoutModal");
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
         });
+      });
+    }
+    async function reverseGeocode(lat, lon) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+        const data = await res.json();
+        return data.display_name || `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+      } catch {
+        return `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+      }
+    }
+    async function useGpsForCustomerAddress() {
+      const status = document.getElementById("customerGpsStatus");
+      status.textContent = "Waiting for GPS lock...";
+      try {
+        const pos = await getCurrentPositionPromise();
+        const { latitude: lat, longitude: lon } = pos.coords;
+        state.gpsLock = { lat, lon, time: Date.now() };
+        document.getElementById("onAddress").value = await reverseGeocode(lat, lon);
+        status.textContent = `GPS ON: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+        setGoogleMapQuery(`${lat},${lon}`);
+      } catch (err) {
+        state.gpsLock = null;
+        status.textContent = `GPS Off / Not Connected: ${err.message}`;
+      }
+    }
+    async function locateMapGps() {
+      const status = document.getElementById("mapActionStatus");
+      status.textContent = "Waiting for GPS lock...";
+      try {
+        const pos = await getCurrentPositionPromise();
+        const { latitude: lat, longitude: lon } = pos.coords;
+        state.gpsLock = { lat, lon, time: Date.now() };
+        setGoogleMapQuery(`${lat},${lon}`);
+        status.textContent = `GPS ON (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+      } catch (err) {
+        state.gpsLock = null;
+        status.textContent = `GPS Off / Not Connected: ${err.message}`;
+      }
+    }
 
-        document.getElementById("bookingForm").addEventListener("submit", e => {
-            e.preventDefault();
-            const msg = `*Table Reservation — The Hungry Bird*%0AName: ${encodeURIComponent(bookName.value)}%0APhone: ${encodeURIComponent(bookPhone.value)}%0ADate: ${bookDate.value}%0ATime: ${bookTime.value}%0AGuests: ${encodeURIComponent(bookGuests.value)}`;
-            window.open(`https://wa.me/${RESTAURANT_WHATSAPP}?text=${msg}`, "_blank");
-        });
+    function startVoiceSearch() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const status = document.getElementById("mapActionStatus");
+      const btn = document.getElementById("micBtn");
+      if (!SpeechRecognition) {
+        status.textContent = "Mic listening unavailable in this browser.";
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "en-IN";
+      rec.onstart = () => {
+        btn.textContent = "🎙️ Listening...";
+        status.textContent = "Listening... speak a place name.";
+      };
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript;
+        document.getElementById("mapSearchInput").value = text;
+        status.textContent = `Heard: "${text}"`;
+        searchGoogleMap();
+      };
+      rec.onerror = e => { status.textContent = `Mic permission/error: ${e.error}`; };
+      rec.onend = () => { btn.textContent = "🎤 Mic"; };
+      rec.start();
+    }
 
-        function toggleTheme(forceDark) {
-            state.dark = typeof forceDark === "boolean" ? forceDark : !document.body.classList.contains("dark-mode");
-            document.body.classList.toggle("dark-mode", state.dark);
-            document.getElementById("setDark").checked = state.dark;
-            document.getElementById("themeToggleBtn").textContent = state.dark ? "☀️ Ivory" : "🌙 Obsidian";
-            localStorage.setItem("hb_dark", state.dark ? "1" : "0");
-        }
+    async function startCameraStream(constraints) {
+      const video = document.getElementById("cameraPreview");
+      const status = document.getElementById("cameraStatus");
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = "Camera API not available (HTTPS/localhost required).";
+        return;
+      }
+      status.textContent = "Opening camera directly...";
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: constraints, audio: false });
+        state.cameraStream = stream;
+        video.srcObject = stream;
+        video.onloadedmetadata = () => video.play().catch(() => {});
+        await video.play().catch(() => {});
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        state.videoDevices = devs.filter(d => d.kind === "videoinput");
+        const label = constraints.facingMode === "user" ? "Front Camera Active" : "Back Camera Active";
+        status.textContent = `${label} (${state.videoDevices.length} lens detected).`;
+      } catch (err) {
+        status.textContent = `Camera error (${err.name}): ${err.message}. Check site permission or switch lens.`;
+      }
+    }
 
-        function saveSettingsAndRender() {
-            state.currency = document.getElementById("setCurrency").value;
-            const scale = document.getElementById("setFont").value;
-            document.documentElement.style.setProperty("--font-scale", scale);
-            localStorage.setItem("hb_currency", state.currency);
-            localStorage.setItem("hb_font", scale);
-            renderMenu();
-            renderCartDock();
-        }
+    async function openCameraModal() {
+      openModal("cameraModal");
+      document.getElementById("btnBackCam").classList.toggle("active-lens", state.cameraFacing === "environment");
+      document.getElementById("btnFrontCam").classList.toggle("active-lens", state.cameraFacing === "user");
+      await startCameraStream({ facingMode: { ideal: state.cameraFacing } });
+    }
+    async function switchCameraFacing(facing) {
+      state.cameraFacing = facing;
+      document.getElementById("btnBackCam").classList.toggle("active-lens", facing === "environment");
+      document.getElementById("btnFrontCam").classList.toggle("active-lens", facing === "user");
+      await startCameraStream({ facingMode: { exact: facing } }).catch(() => startCameraStream({ facingMode: { ideal: facing } }));
+    }
+    async function cycleAvailableCameras() {
+      if (!state.videoDevices.length) {
+        await startCameraStream(true);
+        return;
+      }
+      state.deviceIndex = (state.deviceIndex + 1) % state.videoDevices.length;
+      const dev = state.videoDevices[state.deviceIndex];
+      await startCameraStream({ deviceId: { exact: dev.deviceId } });
+      document.getElementById("cameraStatus").textContent = `Using: ${dev.label || `Lens #${state.deviceIndex + 1}`}`;
+    }
+    function captureCameraFrame() {
+      const video = document.getElementById("cameraPreview");
+      const canvas = document.getElementById("cameraCanvas");
+      if (!video.videoWidth) {
+        document.getElementById("cameraStatus").textContent = "No video frame yet — check camera lens or permission.";
+        return;
+      }
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext("2d").drawImage(video, 0, 0);
+      const q = document.getElementById("mapSearchInput").value.trim() || "Namkum, Ranchi";
+      stopCameraModal();
+      setGoogleMapQuery(q);
+    }
+    function stopCameraModal() {
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(t => t.stop());
+        state.cameraStream = null;
+      }
+      closeModal("cameraModal");
+    }
 
-        function openModal(id) { document.getElementById(id).classList.add("open"); }
-        function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function loadNewQuizSet() {
+      const copy = [...QUIZ_POOL].sort(() => Math.random() - 0.5).slice(0, 5);
+      document.getElementById("quizSetContainer").innerHTML = copy.map((q, idx) => `
+        <div style="margin-bottom:14px;">
+          <div style="font-weight:700;margin-bottom:6px;">${idx + 1}. ${q[0]}</div>
+          ${q[1].map((opt, oi) => `<button type="button" class="quiz-opt" onclick="gradeQuiz(this, ${oi === q[2]})">${opt}</button>`).join("")}
+        </div>
+      `).join("");
+      document.getElementById("quizScoreText").textContent = "";
+    }
+    function gradeQuiz(btn, correct) {
+      const parent = btn.parentElement;
+      if (parent.dataset.answered) return;
+      parent.dataset.answered = "1";
+      state.coins = Math.max(0, state.coins + (correct ? 4 : -4));
+      localStorage.setItem("hb_coins_v8", String(state.coins));
+      btn.style.borderColor = correct ? "#22a05b" : "#d94336";
+      document.getElementById("quizScoreText").textContent = correct ? "+4 Gold Coins!" : "-4 Gold Coins";
+      updateCoinUi();
+    }
+    function updateCoinUi() {
+      document.getElementById("coinBalance").textContent = state.coins;
+      const disc = Math.floor(state.coins / 1000) * 10;
+      document.getElementById("coinDiscountLabel").textContent = `Discount: ₹${disc} (1,000 coins = ₹10 off)`;
+    }
+    function setRating(n) { document.querySelectorAll(".star-btn").forEach((b, i) => b.classList.toggle("active", i < n)); }
+    function submitFeedback() { document.getElementById("feedbackMsg").textContent = "Thank you! Your feedback has been recorded."; }
 
-        // Register Service Worker for PWA
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("sw.js").catch(() => {});
-            });
-        }
+    function toggleTheme(forceDark) {
+      const dark = typeof forceDark === "boolean" ? forceDark : !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", dark);
+      document.getElementById("setDark").checked = dark;
+      document.getElementById("themeToggleBtn").textContent = dark ? "☀️ Ivory" : "🌙 Obsidian";
+      localStorage.setItem("hb_dark_v8", dark ? "1" : "0");
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeLocationModal() { document.getElementById("locationModal").classList.remove("open"); }
 
-        (function init() {
-            if (localStorage.getItem("hb_dark") === "1") toggleTheme(true);
-            const savedCurr = localStorage.getItem("hb_currency");
-            if (savedCurr) {
-                state.currency = savedCurr;
-                document.getElementById("setCurrency").value = savedCurr;
-            }
-            const savedFont = localStorage.getItem("hb_font");
-            if (savedFont) {
-                document.documentElement.style.setProperty("--font-scale", savedFont);
-                document.getElementById("setFont").value = savedFont;
-            }
-            renderMenu();
-            new QRCode(document.getElementById("qrcode"), {
-                text: window.location.href, width: 156, height: 156, colorDark: "#161412", colorLight: "#ffffff"
-            });
-            new QRCode(document.getElementById("previewUpiQr"), {
-                text: `upi://pay?pa=${UPI_ID}&pn=The%20Hungry%20Bird&cu=INR`,
-                width: 160, height: 160, colorDark: "#161412", colorLight: "#ffffff"
-            });
-        })();
-    </script>
+    async function refreshLocationModalState() {
+      const label = document.getElementById("modalGpsState");
+      if (state.gpsLock) {
+        label.textContent = "Allowed (GPS ON)";
+        return;
+      }
+      if (!navigator.permissions || !navigator.permissions.query) {
+        label.textContent = "Off / Not Granted";
+        return;
+      }
+      try {
+        const perm = await navigator.permissions.query({ name: "geolocation" });
+        label.textContent = perm.state === "granted" ? "Permission Granted (Waiting for GPS Lock)" : perm.state === "denied" ? "Off / Blocked" : "Off / Not Granted";
+      } catch { label.textContent = "Off / Not Granted"; }
+    }
+    async function requestLocationPermission(mode) {
+      const label = document.getElementById("modalGpsState");
+      label.textContent = "Requesting GPS lock...";
+      try {
+        const pos = await getCurrentPositionPromise();
+        state.gpsLock = { lat: pos.coords.latitude, lon: pos.coords.longitude, time: Date.now() };
+        localStorage.setItem("hb_loc_choice", mode);
+        label.textContent = "Allowed (GPS ON)";
+        setGoogleMapQuery(`${pos.coords.latitude},${pos.coords.longitude}`);
+        closeLocationModal();
+      } catch (err) {
+        state.gpsLock = null;
+        localStorage.setItem("hb_loc_choice", "off");
+        label.textContent = `Off / Ignored (${err.message})`;
+      }
+    }
+    function setLocationChoice(choice) {
+      state.gpsLock = null;
+      localStorage.setItem("hb_loc_choice", choice);
+      document.getElementById("modalGpsState").textContent = "Off / Ignored";
+      document.getElementById("mapActionStatus").textContent = "Location ignored (GPS Off)";
+      closeLocationModal();
+    }
+
+    function openAdminGate() {
+      document.getElementById("adminGate").style.display = "block";
+      document.getElementById("adminBody").style.display = "none";
+      document.getElementById("adminPinInput").value = "";
+      openModal("adminModal");
+    }
+    function unlockAdmin() {
+      if (document.getElementById("adminPinInput").value.trim() !== state.pin) {
+        showToast("Invalid PIN");
+        return;
+      }
+      document.getElementById("adminGate").style.display = "none";
+      document.getElementById("adminBody").style.display = "block";
+      populateAdminCategorySelect();
+      switchAdminTab("menu");
+    }
+
+    function switchAdminTab(tab) {
+      ["menu", "trash", "pin"].forEach(t => {
+        document.getElementById(`adminSection${t[0].toUpperCase() + t.slice(1)}`).style.display = t === tab ? "block" : "none";
+        document.getElementById(`adminTab${t[0].toUpperCase() + t.slice(1)}`).classList.toggle("active-lens", t === tab);
+      });
+      renderAdminDishes();
+      renderAdminTrash();
+    }
+    function addNewDishFromAdmin() {
+      const name = (document.getElementById("newDishName").value || "").trim();
+      const price = Number(document.getElementById("newDishPrice").value || 0);
+      const discount = Math.max(0, Math.min(90, Number(document.getElementById("newDishDiscount").value || 0)));
+      const cat = document.getElementById("newDishCategory").value || CATEGORIES[0];
+      const type = document.getElementById("newDishType").value || "veg";
+      const desc = (document.getElementById("newDishDesc").value || "Freshly prepared by The Hungry Bird kitchen.").trim();
+
+      if (!name || price <= 0) {
+        document.getElementById("addDishMsg").textContent = "Enter a valid dish name and price.";
+        return;
+      }
+
+      const newDish = {
+        id: `dish-custom-${Date.now()}`,
+        name, price, discount, outOfStock: false, deleted: false, type, cat, desc
+      };
+      state.menu.unshift(newDish);
+      saveMenu();
+      buildTabs();
+      renderMenu();
+      renderAdminDishes();
+
+      document.getElementById("newDishName").value = "";
+      document.getElementById("newDishPrice").value = "";
+      document.getElementById("newDishDiscount").value = "0";
+      document.getElementById("newDishDesc").value = "";
+      document.getElementById("addDishMsg").textContent = `Added "${name}" to ${cat}!`;
+    }
+    function renderAdminDishes() {
+      const q = (document.getElementById("adminDishSearch").value || "").trim().toLowerCase();
+      const rows = state.menu.filter(d => !d.deleted && (!q || d.name.toLowerCase().includes(q))).slice(0, 40);
+      document.getElementById("adminDishList").innerHTML = rows.map(d => `
+        <div class="admin-row">
+          <div style="flex:1;min-width:180px;"><strong>${d.name}</strong> <small>(₹${getEffectivePrice(d)})</small></div>
+          <label style="font-size:0.8rem;">₹ <input type="number" value="${d.price}" style="width:72px;padding:4px;" onchange="updateDishField('${d.id}','price',Number(this.value))" /></label>
+          <label style="font-size:0.8rem;">Disc% <input type="number" min="0" max="90" value="${d.discount || 0}" style="width:58px;padding:4px;" onchange="updateDishField('${d.id}','discount',Number(this.value))" /></label>
+          <button type="button" class="small-btn" onclick="toggleStock('${d.id}')">${d.outOfStock ? "In Stock" : "Out of Stock"}</button>
+          <button type="button" class="small-btn" style="border-color:#d94336;" onclick="softDeleteDish('${d.id}')">Delete</button>
+        </div>
+      `).join("");
+    }
+    function renderAdminTrash() {
+      const deleted = state.menu.filter(d => d.deleted);
+      document.getElementById("adminTrashCount").textContent = deleted.length;
+      document.getElementById("adminTrashList").innerHTML = deleted.length
+        ? deleted.map(d => `
+            <div class="admin-row">
+              <span><strong>${d.name}</strong> (₹${d.price})</span>
+              <button type="button" class="btn-gold" style="padding:6px 14px;" onclick="restoreDish('${d.id}')">Restore / Add Back</button>
+            </div>
+          `).join("")
+        : `<p style="color:var(--text-muted);">No deleted dishes.</p>`;
+    }
+    function updateDishField(id, field, val) {
+      const d = state.menu.find(x => x.id === id);
+      if (!d) return;
+      d[field] = val;
+      saveMenu(); renderMenu(); renderCart();
+    }
+    function toggleStock(id) {
+      const d = state.menu.find(x => x.id === id);
+      if (!d) return;
+      d.outOfStock = !d.outOfStock;
+      saveMenu(); renderMenu(); renderAdminDishes();
+    }
+    function softDeleteDish(id) {
+      const d = state.menu.find(x => x.id === id);
+      if (!d) return;
+      d.deleted = true;
+      delete state.cart[id];
+      saveMenu(); buildTabs(); renderMenu(); renderCart(); renderAdminDishes(); renderAdminTrash();
+    }
+    function restoreDish(id) {
+      const d = state.menu.find(x => x.id === id);
+      if (!d) return;
+      d.deleted = false;
+      saveMenu(); buildTabs(); renderMenu(); renderAdminDishes(); renderAdminTrash();
+    }
+    function saveNewAdminPin() {
+      const cur = document.getElementById("currentAdminPin").value.trim();
+      const pin = document.getElementById("newAdminPin").value.trim();
+      const conf = document.getElementById("confirmAdminPin").value.trim();
+      const msg = document.getElementById("adminPinMsg");
+
+      if (cur !== state.pin) {
+        msg.textContent = "Current PIN is incorrect.";
+        return;
+      }
+      if (pin.length <= 4) {
+        msg.textContent = "New PIN must be more than 4 characters.";
+        return;
+      }
+      if (pin !== conf) {
+        msg.textContent = "New PIN and Confirm PIN do not match.";
+        return;
+      }
+      state.pin = pin;
+      localStorage.setItem("hb_admin_pin_v8", pin);
+      document.getElementById("currentAdminPin").value = "";
+      document.getElementById("newAdminPin").value = "";
+      document.getElementById("confirmAdminPin").value = "";
+      msg.textContent = "Admin PIN updated successfully.";
+      showToast("Admin PIN updated");
+    }
+
+    (function init() {
+      if (localStorage.getItem("hb_dark_v8") === "1") toggleTheme(true);
+      buildTabs();
+      populateAdminCategorySelect();
+      renderMenu();
+      renderCart();
+      switchCustomerMode("online");
+      loadNewQuizSet();
+      updateCoinUi();
+      renderAdminTrash();
+      refreshLocationModalState();
+      if (!localStorage.getItem("hb_loc_choice")) openModal("locationModal");
+    })();
+  </script>
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAfTG5C_bEAiUNHJkuLx0nTbOwgDum8OQ4",
+  authDomain: "the-hungry-bird-f0f7f.firebaseapp.com",
+  projectId: "the-hungry-bird-f0f7f",
+  storageBucket: "the-hungry-bird-f0f7f.firebasestorage.app",
+  messagingSenderId: "911737732590",
+  appId: "1:911737732590:web:e930f64997366c7044a2ff",
+  measurementId: "G-SJCTX2QVVH"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 </body>
 </html>
 {
@@ -1007,43 +1472,25 @@ the hungry bird
   "background_color": "#0c0b0a",
   "theme_color": "#d4af37",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
-const CACHE_NAME = "hungry-bird-v1";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json"
-];
+const CACHE_NAME = "hungry-bird-v2";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
 });
